@@ -30,10 +30,6 @@
                 <td class="py-1 text-gray-800 dark:text-white">: {{ $penempatan->siswa->nis }}</td>
             </tr>
             <tr>
-                <td class="py-1 font-semibold text-gray-700 dark:text-gray-300">Kompetensi Keahlian</td>
-                <td class="py-1 text-gray-800 dark:text-white">: {{ $penempatan->kompetensi->nama_kompetensi ?? '-' }}</td>
-            </tr>
-            <tr>
                 <td class="py-1 font-semibold text-gray-700 dark:text-gray-300">Program Keahlian</td>
                 <td class="py-1 text-gray-800 dark:text-white">: {{ $penempatan->siswa->jurusan ?? '-' }}</td>
             </tr>
@@ -58,7 +54,7 @@
                     <thead>
                         <tr class="bg-gray-100 dark:bg-gray-700">
                             <th class="border border-gray-300 dark:border-gray-600 px-3 py-2 w-12 text-center">No</th>
-                            <th class="border border-gray-300 dark:border-gray-600 px-3 py-2 text-left">Komponen Kompetensi Kejuruan</th>
+                            <th class="border border-gray-300 dark:border-gray-600 px-3 py-2 text-left">Komponen Penilaian</th>
                             <th class="border border-gray-300 dark:border-gray-600 px-3 py-2 w-24 text-center" colspan="2">Nilai</th>
                         </tr>
                         <tr class="bg-gray-50 dark:bg-gray-600">

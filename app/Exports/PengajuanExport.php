@@ -40,7 +40,6 @@ class PengajuanExport implements FromCollection, WithHeadings, ShouldAutoSize, W
             // Data Penempatan (jika sudah ada)
             'Industri Penempatan',
             'Guru Pembimbing',
-            'Kompetensi',
             'Tanggal Mulai',
             'Tanggal Selesai',
             'Status Penempatan',
@@ -76,7 +75,6 @@ class PengajuanExport implements FromCollection, WithHeadings, ShouldAutoSize, W
                 // --- DATA PENEMPATAN ---
                 $penempatan->industri->nama_perusahaan ?? '-',
                 $penempatan->guru->nama_guru ?? '-',
-                $penempatan->kompetensi->nama_kompetensi ?? '-',
                 $penempatan && $penempatan->tanggal_mulai ? \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d/m/Y') : '-',
                 $penempatan && $penempatan->tanggal_selesai ? \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d/m/Y') : '-',
                 $penempatan ? ucfirst($penempatan->status) : 'Belum Ditempatkan',

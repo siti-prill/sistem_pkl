@@ -144,9 +144,6 @@
                                 <p><strong><i class="fas fa-chalkboard-teacher me-2"></i> Guru Pembimbing:</strong>
                                     {{ $pengajuan->penempatan->guru->nama_guru ?? '-' }}
                                 </p>
-                                <p><strong><i class="fas fa-graduation-cap me-2"></i> Kompetensi:</strong>
-                                    {{ $pengajuan->penempatan->kompetensi->nama_kompetensi ?? '-' }}
-                                </p>
                             </div>
                             <div class="col-md-6">
                                 <p><strong><i class="fas fa-calendar-alt me-2"></i> Tanggal Mulai:</strong>
@@ -271,25 +268,6 @@
                                         @endforeach
                                     </select>
                                     @error('guru_id')
-                                        <p class="text-danger text-xs mt-1">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <!-- KOMPETENSI -->
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">
-                                        <i class="fas fa-tasks me-1"></i> Kompetensi <span class="text-danger">*</span>
-                                    </label>
-                                    <select name="kompetensi_id" class="form-select" required>
-                                        <option value="">-- Pilih Kompetensi --</option>
-                                        @foreach ($kompetensis as $kompetensi)
-                                            <option value="{{ $kompetensi->id }}"
-                                                {{ old('kompetensi_id') == $kompetensi->id ? 'selected' : '' }}>
-                                                {{ $kompetensi->nama_kompetensi }} ({{ $kompetensi->kode_kompetensi }})
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    @error('kompetensi_id')
                                         <p class="text-danger text-xs mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>

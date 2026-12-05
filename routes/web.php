@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\IndustriController;
-use App\Http\Controllers\Admin\KompetensiController;
 use App\Http\Controllers\Admin\PenempatanController;
 use App\Http\Controllers\Admin\SiswaController;
 use App\Http\Controllers\Admin\PengajuanController as AdminPengajuanController;
@@ -57,7 +56,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('guru', GuruController::class);
         Route::resource('siswa', SiswaController::class);
-        Route::resource('kompetensi', KompetensiController::class);
         Route::resource('industri', IndustriController::class);
         Route::resource('penempatan', PenempatanController::class);
 
@@ -84,7 +82,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/import/template/{type}', [\App\Http\Controllers\Admin\ImportController::class, 'template'])->name('import.template');
         Route::post('/guru/import', [\App\Http\Controllers\Admin\ImportController::class, 'importGuru'])->name('guru.import');
         Route::post('/siswa/import', [\App\Http\Controllers\Admin\ImportController::class, 'importSiswa'])->name('siswa.import');
-        Route::post('/kompetensi/import', [\App\Http\Controllers\Admin\ImportController::class, 'importKompetensi'])->name('kompetensi.import');
         Route::post('/industri/import', [\App\Http\Controllers\Admin\ImportController::class, 'importIndustri'])->name('industri.import');
 
     });

@@ -50,7 +50,7 @@ class KesimpulanController extends Controller
     {
         $guru = auth()->user()->guru;
 
-        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'kompetensi'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri'])
             ->findOrFail($penempatan_id);
 
         if ($penempatan->guru_id != $guru->id) {

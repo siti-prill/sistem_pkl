@@ -187,7 +187,7 @@ class LaporanController extends Controller
     {
         $user = auth()->user();
 
-        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru', 'kompetensi'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru'])
             ->findOrFail($penempatan_id);
 
         if ($user->role == 'siswa') {
@@ -253,7 +253,6 @@ class LaporanController extends Controller
         $infoRows = [
             ['Nama', ': ' . $penempatan->siswa->nama_siswa],
             ['NIS', ': ' . $penempatan->siswa->nis],
-            ['Kompetensi Keahlian', ': ' . ($penempatan->kompetensi->nama_kompetensi ?? '-')],
             ['Program Keahlian', ': ' . ($penempatan->siswa->jurusan ?? '-')],
             ['Tempat PKL', ': ' . ($penempatan->industri->nama_perusahaan ?? '-')],
             ['Guru Pembimbing', ': ' . ($penempatan->guru->nama_guru ?? '-')],
@@ -265,7 +264,7 @@ class LaporanController extends Controller
 
         // A. Aspek Kejuruan
         $add(['A. ASPEK KEJURUAN', '', '', ''], [3, 3, 3, 3], 'A' . $rowNo . ':D' . $rowNo);
-        $add(['No', 'Komponen Kompetensi', 'Angka', 'Huruf'], [3, 3, 3, 3]);
+        $add(['No', 'Komponen Penilaian', 'Angka', 'Huruf'], [3, 3, 3, 3]);
 
         $no = 1;
         $allKejuruanNilai = [];
@@ -339,7 +338,7 @@ class LaporanController extends Controller
     {
         $user = auth()->user();
 
-        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru', 'kompetensi'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru'])
             ->findOrFail($penempatan_id);
 
         if ($user->role == 'siswa') {
@@ -492,7 +491,6 @@ class LaporanController extends Controller
                 'siswa',
                 'guru',
                 'industri',
-                'kompetensi',
                 'monitoringNilai',
                 'nilaiKesimpulan',
             ])
@@ -548,7 +546,7 @@ class LaporanController extends Controller
     {
         $user = auth()->user();
 
-        $penempatan = PenempatanPkl::with(['siswa', 'guru', 'kompetensi', 'industri'])
+        $penempatan = PenempatanPkl::with(['siswa', 'guru', 'industri'])
             ->findOrFail($penempatan_id);
 
         // Cek kepemilikan — tanpa ini, semua user login bisa melihat

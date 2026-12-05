@@ -32,11 +32,6 @@
                     <p class="text-sm text-gray-500 dark:text-gray-400">NIP: {{ $penempatan->guru->nip }}</p>
                 </div>
                 <div>
-                    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Kompetensi</h3>
-                    <p class="text-lg font-semibold text-gray-900 dark:text-white">{{ $penempatan->kompetensi->nama_kompetensi }}</p>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Kode: {{ $penempatan->kompetensi->kode_kompetensi }}</p>
-                </div>
-                <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Tanggal Mulai</h3>
                     <p class="text-lg font-semibold text-gray-900 dark:text-white">
                         {{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d F Y') }}

@@ -185,7 +185,6 @@
                         @if ($penempatan)
                             <strong>{{ $penempatan->industri->nama_perusahaan ?? '-' }}</strong><br>
                             Guru: {{ $penempatan->guru->nama_guru ?? '-' }}<br>
-                            Komp: {{ $penempatan->kompetensi->nama_kompetensi ?? '-' }}<br>
                             {{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d/m/Y') }}
                             s/d
                             {{ \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d/m/Y') }}<br>

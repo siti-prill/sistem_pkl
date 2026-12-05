@@ -70,23 +70,6 @@
                     @enderror
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Kompetensi <span class="text-red-500">*</span>
-                    </label>
-                    <select name="kompetensi_id" class="form-input" required>
-                        <option value="">Pilih Kompetensi</option>
-                        @foreach($kompetensis as $kompetensi)
-                            <option value="{{ $kompetensi->id }}" {{ old('kompetensi_id', $penempatan->kompetensi_id) == $kompetensi->id ? 'selected' : '' }}>
-                                {{ $kompetensi->nama_kompetensi }} ({{ $kompetensi->kode_kompetensi }})
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('kompetensi_id')
-                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Siswa;
 
 use App\Http\Controllers\Controller;
-use App\Models\Kompetensi;
 use App\Models\PengajuanPkl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +37,13 @@ class PengajuanController extends Controller
         if ($existing && $existing->status != 'ditolak') {
             return redirect()->route('siswa.pengajuan.index')->with('info', 'Anda sudah mengajukan permohonan PKL.');
         }
-        $jurusanList = Kompetensi::orderBy('nama_kompetensi')->pluck('nama_kompetensi');
+        // Daftar jurusan untuk pilihan pengajuan.
+        $jurusanList = collect([
+            'Rekayasa Perangkat Lunak',
+            'Teknik Komputer dan Jaringan',
+            'Desain Komunikasi Visual',
+            'Bisnis Daring dan Pemasaran',
+        ]);
 
         // Daftar wilayah tetap untuk pilihan tempat PKL siswa.
         // Opsi "Lainnya" (isi sendiri) ditambahkan langsung di view.

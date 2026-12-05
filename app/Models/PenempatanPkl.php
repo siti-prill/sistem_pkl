@@ -14,7 +14,6 @@ class PenempatanPkl extends Model
         'siswa_id',
         'industri_id',
         'guru_id',
-        'kompetensi_id',
         'tanggal_mulai',
         'tanggal_selesai',
         'status'
@@ -36,12 +35,6 @@ class PenempatanPkl extends Model
     public function guru()
     {
         return $this->belongsTo(Guru::class);
-    }
-
-    // Relasi ke Kompetensi
-    public function kompetensi()
-    {
-        return $this->belongsTo(Kompetensi::class);
     }
 
     // Relasi ke Jurnal Harian

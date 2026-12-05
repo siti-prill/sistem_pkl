@@ -14,26 +14,26 @@ class TemplatePenilaianSeeder extends Seeder
         $kejuruanByJurusan = [
             'RPL' => [
                 'komponen' => [
-                    'Kompetensi Dasar' => ['Pemrograman Front-End', 'Pemrograman Back-End', 'Basis Data'],
-                    'Kompetensi Keahlian' => ['Pengembangan Web', 'Pengembangan Mobile', 'Pengujian Perangkat Lunak', 'DevOps & Deployment'],
+                    'Keterampilan Dasar' => ['Pemrograman Front-End', 'Pemrograman Back-End', 'Basis Data'],
+                    'Keterampilan Keahlian' => ['Pengembangan Web', 'Pengembangan Mobile', 'Pengujian Perangkat Lunak', 'DevOps & Deployment'],
                 ],
             ],
             'TKJ' => [
                 'komponen' => [
-                    'Kompetensi Dasar' => ['Konfigurasi Jaringan', 'Administrasi Sistem', 'Hardware & Troubleshooting'],
-                    'Kompetensi Keahlian' => ['Konfigurasi Router & Switch', 'Administrasi Server', 'Keamanan Jaringan', 'Pemeliharaan Jaringan'],
+                    'Keterampilan Dasar' => ['Konfigurasi Jaringan', 'Administrasi Sistem', 'Hardware & Troubleshooting'],
+                    'Keterampilan Keahlian' => ['Konfigurasi Router & Switch', 'Administrasi Server', 'Keamanan Jaringan', 'Pemeliharaan Jaringan'],
                 ],
             ],
             'DKV' => [
                 'komponen' => [
-                    'Kompetensi Dasar' => ['Desain Grafis', 'Tipografi', 'Teori Warna'],
-                    'Kompetensi Keahlian' => ['Desain UI/UX', 'Animasi 2D', 'Fotografi Produk', 'Video Editing'],
+                    'Keterampilan Dasar' => ['Desain Grafis', 'Tipografi', 'Teori Warna'],
+                    'Keterampilan Keahlian' => ['Desain UI/UX', 'Animasi 2D', 'Fotografi Produk', 'Video Editing'],
                 ],
             ],
             'PSPT' => [
                 'komponen' => [
-                    'Kompetensi Dasar' => ['Etika Bisnis', 'Komunikasi', 'Administrasi Niaga'],
-                    'Kompetensi Keahlian' => ['Digital Marketing', 'Customer Service', 'Manajemen Penjualan', 'Pengelolaan Akun Media Sosial'],
+                    'Keterampilan Dasar' => ['Etika Bisnis', 'Komunikasi', 'Administrasi Niaga'],
+                    'Keterampilan Keahlian' => ['Digital Marketing', 'Customer Service', 'Manajemen Penjualan', 'Pengelolaan Akun Media Sosial'],
                 ],
             ],
         ];

@@ -63,10 +63,6 @@
                 <td>: {{ $penempatan->siswa->nis }}</td>
             </tr>
             <tr>
-                <td class="label">Kompetensi Keahlian</td>
-                <td>: {{ $penempatan->kompetensi->nama_kompetensi ?? '-' }}</td>
-            </tr>
-            <tr>
                 <td class="label">Program Keahlian</td>
                 <td>: {{ $penempatan->siswa->jurusan ?? '-' }}</td>
             </tr>
@@ -82,7 +78,7 @@
             <thead>
                 <tr>
                     <th rowspan="2" style="width:30px;">No</th>
-                    <th rowspan="2">Komponen Kompetensi Kejuruan</th>
+                    <th rowspan="2">Komponen Penilaian</th>
                     <th colspan="2">Nilai</th>
                 </tr>
                 <tr>

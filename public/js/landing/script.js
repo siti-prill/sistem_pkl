@@ -8,7 +8,6 @@ const features = {
         desc: 'Kelola seluruh data siswa yang melaksanakan PKL secara terpusat dalam satu dashboard admin.',
         points: [
             'Pendataan lengkap data siswa (NIS, nama, jurusan, kontak, dan alamat)',
-            'Penempatan PKL ke industri mitra sesuai kompetensi keahlian',
             'Pemantauan jurnal harian siswa selama periode PKL berlangsung',
             'Admin mengelola seluruh data tanpa kendala dari satu tempat'
         ]

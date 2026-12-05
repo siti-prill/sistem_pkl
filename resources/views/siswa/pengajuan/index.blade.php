@@ -125,10 +125,7 @@
                                                     Pembimbing:</strong>
                                                 {{ $pengajuan->penempatan->guru->nama_guru ?? '-' }}</p>
                                         </div>
-                                        <div class="col-md-6">
-                                            <p><strong><i class="fas fa-tasks me-2"></i> Kompetensi:</strong>
-                                                {{ $pengajuan->penempatan->kompetensi->nama_kompetensi ?? '-' }}</p>
-                                        </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -212,10 +209,7 @@
                                                     Pembimbing:</strong>
                                                 {{ $pengajuan->penempatan->guru->nama_guru ?? '-' }}</p>
                                         </div>
-                                        <div class="col-md-6">
-                                            <p><strong><i class="fas fa-tasks me-2"></i> Kompetensi:</strong>
-                                                {{ $pengajuan->penempatan->kompetensi->nama_kompetensi ?? '-' }}</p>
-                                        </div>
+
                                     </div>
                                 </div>
                             </div>

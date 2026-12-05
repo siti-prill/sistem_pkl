@@ -19,7 +19,7 @@ class PenilaianController extends Controller
             return redirect()->back()->with('error', 'Data industri tidak ditemukan.');
         }
 
-        $query = PenempatanPkl::with(['siswa', 'guru', 'kompetensi'])
+        $query = PenempatanPkl::with(['siswa', 'guru'])
             ->where('industri_id', $industri->id)
             ->where('status', 'aktif');
 
@@ -41,7 +41,7 @@ class PenilaianController extends Controller
         $user = auth()->user();
         $industri = $user->industri;
 
-        $penempatan = PenempatanPkl::with(['siswa', 'guru', 'kompetensi', 'industri'])
+        $penempatan = PenempatanPkl::with(['siswa', 'guru', 'industri'])
             ->where('industri_id', $industri->id)
             ->findOrFail($penempatan_id);
 

@@ -8,7 +8,6 @@ use App\Models\PenempatanPkl;
 use App\Models\Siswa;
 use App\Models\Guru;
 use App\Models\Industri;
-use App\Models\Kompetensi;
 use App\Models\PengajuanPkl;
 use Illuminate\Http\Request;
 
@@ -16,7 +15,7 @@ class PenempatanController extends Controller
 {
     public function index(Request $request)
     {
-        $query = PenempatanPkl::with(['siswa', 'industri', 'guru', 'kompetensi']);
+        $query = PenempatanPkl::with(['siswa', 'industri', 'guru']);
 
         // Search
         if ($request->has('search')) {
@@ -53,9 +52,8 @@ class PenempatanController extends Controller
             ->get();
         $gurus = Guru::all();
         $industris = Industri::where('status', 'aktif')->get();
-        $kompetensis = Kompetensi::all();
 
-        return view('admin.penempatan.create', compact('pengajuans', 'gurus', 'industris', 'kompetensis'));
+        return view('admin.penempatan.create', compact('pengajuans', 'gurus', 'industris'));
     }
 
     public function store(Request $request)
@@ -76,7 +74,6 @@ class PenempatanController extends Controller
             'industri_id' => 'required|string',
             'industri_lainnya' => 'nullable|string|max:255',
             'guru_id' => 'required|exists:gurus,id',
-            'kompetensi_id' => 'required|exists:kompetensis,id',
             'tanggal_mulai' => 'required|date|after_or_equal:today',
             'tanggal_selesai' => 'required|date|after:tanggal_mulai',
             'status' => 'required|in:aktif,selesai,batal',
@@ -155,7 +152,6 @@ class PenempatanController extends Controller
                     'siswa_id' => $request->siswa_id,
                     'industri_id' => $industri->id,
                     'guru_id' => $request->guru_id,
-                    'kompetensi_id' => $request->kompetensi_id,
                     'tanggal_mulai' => $request->tanggal_mulai,
                     'tanggal_selesai' => $request->tanggal_selesai,
                     'status' => $request->status,
@@ -190,9 +186,8 @@ class PenempatanController extends Controller
         $siswas = Siswa::all();
         $gurus = Guru::all();
         $industris = Industri::where('status', 'aktif')->get();
-        $kompetensis = Kompetensi::all();
 
-        return view('admin.penempatan.edit', compact('penempatan', 'siswas', 'gurus', 'industris', 'kompetensis'));
+        return view('admin.penempatan.edit', compact('penempatan', 'siswas', 'gurus', 'industris'));
     }
 
     public function update(PenempatanRequest $request, PenempatanPkl $penempatan)

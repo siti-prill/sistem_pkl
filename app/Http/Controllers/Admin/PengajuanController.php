@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Exports\PengajuanExport;
 use App\Http\Controllers\Controller;
 use App\Models\PengajuanPkl;
-use App\Models\Kompetensi;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -62,8 +61,7 @@ class PengajuanController extends Controller
             ->get();
 
         $gurus = \App\Models\Guru::all();
-        $kompetensis = Kompetensi::all();
-        return view('admin.pengajuan.show', compact('pengajuan', 'industris', 'gurus', 'kompetensis'));
+        return view('admin.pengajuan.show', compact('pengajuan', 'industris', 'gurus'));
     }
 
     public function update(Request $request, int $id)

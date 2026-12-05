@@ -14,7 +14,7 @@ class MonitoringController extends Controller
     {
         $guru = auth()->user()->guru;
 
-        $query = PenempatanPkl::with(['siswa', 'industri', 'kompetensi'])
+        $query = PenempatanPkl::with(['siswa', 'industri'])
             ->where('guru_id', $guru->id)
             ->where('status', 'aktif');
 
@@ -56,7 +56,7 @@ class MonitoringController extends Controller
 
     public function show($id)
     {
-        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru', 'kompetensi'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri', 'guru'])
             ->findOrFail($id);
 
         // Cek apakah guru ini bertanggung jawab

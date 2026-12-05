@@ -14,9 +14,9 @@ return new class extends Migration
      * komentar, kesimpulan. Artinya menghapus 1 akun bisa menghapus
      * SELURUH riwayat PKL tanpa peringatan.
      *
-     * Sekarang: penempatan_pkl memakai RESTRICT, sehingga user/industri/
-     * kompetensi yang masih dipakai tidak bisa dihapus (controller
-     * menampilkan pesan yang jelas), dan riwayat tetap utuh.
+     * Sekarang: penempatan_pkl memakai RESTRICT, sehingga user/industri
+     * yang masih dipakai tidak bisa dihapus (controller menampilkan pesan
+     * yang jelas), dan riwayat tetap utuh.
      */
     public function up(): void
     {
@@ -24,12 +24,10 @@ return new class extends Migration
             $table->dropForeign(['siswa_id']);
             $table->dropForeign(['industri_id']);
             $table->dropForeign(['guru_id']);
-            $table->dropForeign(['kompetensi_id']);
 
             $table->foreign('siswa_id')->references('id')->on('siswas')->restrictOnDelete();
             $table->foreign('industri_id')->references('id')->on('industris')->restrictOnDelete();
             $table->foreign('guru_id')->references('id')->on('gurus')->restrictOnDelete();
-            $table->foreign('kompetensi_id')->references('id')->on('kompetensis')->restrictOnDelete();
         });
     }
 
@@ -39,12 +37,10 @@ return new class extends Migration
             $table->dropForeign(['siswa_id']);
             $table->dropForeign(['industri_id']);
             $table->dropForeign(['guru_id']);
-            $table->dropForeign(['kompetensi_id']);
 
             $table->foreign('siswa_id')->references('id')->on('siswas')->onDelete('cascade');
             $table->foreign('industri_id')->references('id')->on('industris')->onDelete('cascade');
             $table->foreign('guru_id')->references('id')->on('gurus')->onDelete('cascade');
-            $table->foreign('kompetensi_id')->references('id')->on('kompetensis')->onDelete('cascade');
         });
     }
 };

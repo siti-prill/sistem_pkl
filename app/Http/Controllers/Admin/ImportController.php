@@ -6,7 +6,6 @@ use App\Exports\TemplateExport;
 use App\Http\Controllers\Controller;
 use App\Imports\GuruImport;
 use App\Imports\IndustriImport;
-use App\Imports\KompetensiImport;
 use App\Imports\SiswaImport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -16,7 +15,6 @@ class ImportController extends Controller
     protected array $templates = [
         'guru' => ['nip', 'nama_guru', 'no_telepon', 'alamat', 'email', 'password'],
         'siswa' => ['nis', 'nama_siswa', 'jurusan', 'no_telepon', 'alamat', 'email', 'password'],
-        'kompetensi' => ['kode_kompetensi', 'nama_kompetensi', 'kategori', 'deskripsi'],
         'industri' => ['kode_perusahaan', 'nama_perusahaan', 'lokasi', 'alamat', 'no_telepon', 'email', 'bidang_usaha', 'kategori', 'penanggung_jawab', 'kuota', 'status', 'email_login', 'password'],
     ];
 
@@ -34,11 +32,6 @@ class ImportController extends Controller
     public function importSiswa(Request $request)
     {
         return $this->handleImport($request, new SiswaImport(), 'admin.siswa.index');
-    }
-
-    public function importKompetensi(Request $request)
-    {
-        return $this->handleImport($request, new KompetensiImport(), 'admin.kompetensi.index');
     }
 
     public function importIndustri(Request $request)

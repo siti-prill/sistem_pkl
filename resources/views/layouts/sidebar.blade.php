@@ -44,14 +44,6 @@
                 </div>
 
                 <div class="nav-item">
-                    <a href="{{ route('admin.kompetensi.index') }}"
-                        class="nav-link {{ request()->routeIs('admin.kompetensi.*') ? 'active' : '' }}">
-                        <i class="fas fa-tasks"></i>
-                        <span>Data Kompetensi</span>
-                    </a>
-                </div>
-
-                <div class="nav-item">
                     <a href="{{ route('admin.industri.index') }}"
                         class="nav-link {{ request()->routeIs('admin.industri.*') ? 'active' : '' }}">
                         <i class="fas fa-building"></i>

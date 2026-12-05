@@ -103,7 +103,6 @@
                             <th class="table-header">NIS</th>
                             <th class="table-header">Nama Siswa</th>
                             <th class="table-header">Industri</th>
-                            <th class="table-header">Kompetensi</th>
                             <th class="table-header">Status</th>
                             <th class="table-header text-center">Aksi</th>
                         </tr>
@@ -115,7 +114,6 @@
                                 <td class="table-cell">{{ $penempatan->siswa->nis }}</td>
                                 <td class="table-cell font-medium">{{ $penempatan->siswa->nama_siswa }}</td>
                                 <td class="table-cell">{{ $penempatan->industri->nama_perusahaan }}</td>
-                                <td class="table-cell">{{ $penempatan->kompetensi->nama_kompetensi }}</td>
                                 <td class="table-cell">
                                     @if ($penempatan->status == 'aktif')
                                         <span

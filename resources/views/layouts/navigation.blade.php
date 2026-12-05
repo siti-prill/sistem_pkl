@@ -28,8 +28,6 @@
                                             class="fas fa-chalkboard-teacher me-2"></i> Guru</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.siswa.index') }}"><i
                                             class="fas fa-user-graduate me-2"></i> Siswa</a></li>
-                                <li><a class="dropdown-item" href="{{ route('admin.kompetensi.index') }}"><i
-                                            class="fas fa-tasks me-2"></i> Kompetensi</a></li>
                                 <li><a class="dropdown-item" href="{{ route('admin.industri.index') }}"><i
                                             class="fas fa-building me-2"></i> Industri</a></li>
                             </ul>

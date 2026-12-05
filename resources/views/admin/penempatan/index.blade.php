@@ -55,7 +55,6 @@
                         <th class="table-header">Siswa</th>
                         <th class="table-header">Industri</th>
                         <th class="table-header">Guru Pembimbing</th>
-                        <th class="table-header">Kompetensi</th>
                         <th class="table-header">Tanggal</th>
                         <th class="table-header">Status</th>
                         <th class="table-header text-center">Aksi</th>
@@ -68,7 +67,6 @@
                             <td class="table-cell font-medium">{{ $penempatan->siswa->nama_siswa }}</td>
                             <td class="table-cell">{{ $penempatan->industri->nama_perusahaan }}</td>
                             <td class="table-cell">{{ $penempatan->guru->nama_guru }}</td>
-                            <td class="table-cell">{{ $penempatan->kompetensi->nama_kompetensi }}</td>
                             <td class="table-cell text-sm">
                                 {{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d/m/Y') }} - 
                                 {{ \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d/m/Y') }}

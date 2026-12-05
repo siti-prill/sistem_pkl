@@ -8,7 +8,6 @@ use App\Models\Industri;
 use App\Models\PenempatanPkl;
 use App\Models\JurnalHarian;
 use App\Models\Guru;
-use App\Models\Kompetensi;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -19,7 +18,6 @@ class DashboardController extends Controller
         $totalSiswa = Siswa::count();
         $totalGuru = Guru::count();
         $totalIndustri = Industri::count();
-        $totalKompetensi = Kompetensi::count();
 
         // Statistik PKL
         $totalAktif = PenempatanPkl::where('status', 'aktif')->count();
@@ -87,7 +85,6 @@ class DashboardController extends Controller
             'totalSiswa',
             'totalGuru',
             'totalIndustri',
-            'totalKompetensi',
             'totalAktif',
             'totalSelesai',
             'totalBatal',

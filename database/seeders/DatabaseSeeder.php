@@ -4,28 +4,13 @@ namespace Database\Seeders;
 
 use App\Models\Guru;
 use App\Models\Siswa;
-use App\Models\Kompetensi;
 use App\Models\Industri;
 use App\Models\User;
-use App\Models\TemplatePenilaian;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Daftar jurusan/kelas yang dipakai PKL (kelas XII).
-     * Data ini juga jadi pilihan dropdown jurusan di form pengajuan
-     * dan form siswa admin, dikelola lewat menu "Data Kompetensi".
-     */
-    protected array $jurusanList = [
-        'XII RPL',
-        'XII TKJ 1',
-        'XII TKJ 2',
-        'XII DKV 1',
-        'XII DKV 2',
-        'XII PSPT',
-    ];
 
     public function run(): void
     {
@@ -97,20 +82,6 @@ class DatabaseSeeder extends Seeder
                 'alamat' => 'Jl. Siswa No. 1',
             ]
         );
-
-        // Daftar jurusan -> tersimpan di tabel kompetensi (menu Data Kompetensi)
-        foreach ($this->jurusanList as $i => $jurusan) {
-            Kompetensi::updateOrCreate(
-                ['kode_kompetensi' => 'JUR-' . str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)],
-                [
-                    'nama_kompetensi' => $jurusan,
-                    'kategori' => str_contains($jurusan, 'TKJ') ? 'TKJ'
-                        : (str_contains($jurusan, 'DKV') ? 'DKV'
-                        : (str_contains($jurusan, 'PSPT') ? 'PSPT' : 'RPL')),
-                    'deskripsi' => 'Jurusan ' . $jurusan . ' (kelas XII)',
-                ]
-            );
-        }
 
         // ==================== DATA INDUSTRI USER ====================
         $industriUser = User::updateOrCreate(

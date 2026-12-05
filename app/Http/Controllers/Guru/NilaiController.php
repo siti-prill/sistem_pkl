@@ -42,7 +42,7 @@ class NilaiController extends Controller
                 ->with('error', 'Penempatan tidak ditemukan.');
         }
 
-        $penempatan = PenempatanPkl::with(['siswa', 'kompetensi', 'industri'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri'])
             ->findOrFail($penempatan_id);
 
         if ($penempatan->guru_id != auth()->user()->guru->id) {
@@ -147,7 +147,7 @@ class NilaiController extends Controller
 
     public function show($penempatan_id)
     {
-        $penempatan = PenempatanPkl::with(['siswa', 'kompetensi', 'industri'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri'])
             ->findOrFail($penempatan_id);
 
         if ($penempatan->guru_id != auth()->user()->guru->id) {
@@ -169,7 +169,7 @@ class NilaiController extends Controller
 
     public function edit($penempatan_id)
     {
-        $penempatan = PenempatanPkl::with(['siswa', 'kompetensi', 'industri'])
+        $penempatan = PenempatanPkl::with(['siswa', 'industri'])
             ->findOrFail($penempatan_id);
 
         if ($penempatan->guru_id != auth()->user()->guru->id) {
