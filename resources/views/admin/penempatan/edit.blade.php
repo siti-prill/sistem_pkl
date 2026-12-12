@@ -5,7 +5,8 @@
 @section('content')
 <div class="animate-fadeIn">
     <div class="flex items-center mb-6">
-        <a href="{{ route('admin.penempatan.index') }}" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 mr-4">
+        {{-- Diubah dari admin.penempatan.index ke url()->previous() --}}
+        <a href="{{ url()->previous() }}" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 mr-4">
             <i class="fas fa-arrow-left text-xl"></i>
         </a>
         <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
@@ -23,7 +24,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Siswa <span class="text-red-500">*</span>
                     </label>
-                    <select name="siswa_id" class="form-input" required>
+                    <select name="siswa_id" class="form-input w-full" required>
                         <option value="">Pilih Siswa</option>
                         @foreach($siswas as $siswa)
                             <option value="{{ $siswa->id }}" {{ old('siswa_id', $penempatan->siswa_id) == $siswa->id ? 'selected' : '' }}>
@@ -40,7 +41,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Industri <span class="text-red-500">*</span>
                     </label>
-                    <select name="industri_id" class="form-input" required>
+                    <select name="industri_id" class="form-input w-full" required>
                         <option value="">Pilih Industri</option>
                         @foreach($industris as $industri)
                             <option value="{{ $industri->id }}" {{ old('industri_id', $penempatan->industri_id) == $industri->id ? 'selected' : '' }}>
@@ -57,7 +58,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Guru Pembimbing <span class="text-red-500">*</span>
                     </label>
-                    <select name="guru_id" class="form-input" required>
+                    <select name="guru_id" class="form-input w-full" required>
                         <option value="">Pilih Guru</option>
                         @foreach($gurus as $guru)
                             <option value="{{ $guru->id }}" {{ old('guru_id', $penempatan->guru_id) == $guru->id ? 'selected' : '' }}>
@@ -76,7 +77,7 @@
                             Tanggal Mulai <span class="text-red-500">*</span>
                         </label>
                         <input type="date" name="tanggal_mulai" value="{{ old('tanggal_mulai', $penempatan->tanggal_mulai) }}" 
-                               class="form-input" required>
+                               class="form-input w-full" required>
                         @error('tanggal_mulai')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -86,7 +87,7 @@
                             Tanggal Selesai <span class="text-red-500">*</span>
                         </label>
                         <input type="date" name="tanggal_selesai" value="{{ old('tanggal_selesai', $penempatan->tanggal_selesai) }}" 
-                               class="form-input" required>
+                               class="form-input w-full" required>
                         @error('tanggal_selesai')
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -97,7 +98,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Status
                     </label>
-                    <select name="status" class="form-input">
+                    <select name="status" class="form-input w-full">
                         <option value="aktif" {{ old('status', $penempatan->status) == 'aktif' ? 'selected' : '' }}>Aktif</option>
                         <option value="selesai" {{ old('status', $penempatan->status) == 'selesai' ? 'selected' : '' }}>Selesai</option>
                         <option value="batal" {{ old('status', $penempatan->status) == 'batal' ? 'selected' : '' }}>Batal</option>
@@ -111,7 +112,8 @@
                     <button type="submit" class="btn-primary flex-1">
                         <i class="fas fa-save mr-2"></i> Update
                     </button>
-                    <a href="{{ route('admin.penempatan.index') }}" class="btn-danger flex-1 text-center">
+                    {{-- Diubah dari admin.penempatan.index ke url()->previous() --}}
+                    <a href="{{ url()->previous() }}" class="btn-danger flex-1 text-center">
                         <i class="fas fa-times mr-2"></i> Batal
                     </a>
                 </div>

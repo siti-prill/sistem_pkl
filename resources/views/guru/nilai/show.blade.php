@@ -15,8 +15,11 @@
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Penilaian oleh Guru Pembimbing</p>
         </div>
         <div class="flex gap-2">
-            <a href="{{ route('laporan.nilai.cetak', $penempatan->id) }}" target="_blank" class="btn-success">
+            <a href="{{ route('laporan.nilai.cetak', $penempatan->id) }}" target="_blank" class="btn-danger">
                 <i class="fas fa-file-pdf mr-2"></i> Cetak PDF
+            </a>
+            <a href="{{ route('laporan.pkl.excel', $penempatan->id) }}" class="btn-success">
+                <i class="fas fa-file-excel mr-2"></i> Export Excel
             </a>
             <a href="{{ route('guru.nilai.create', ['penempatan_id' => $penempatan->id]) }}" class="btn-warning">
                 <i class="fas fa-edit mr-2"></i> Edit Nilai

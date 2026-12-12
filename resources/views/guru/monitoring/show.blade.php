@@ -32,7 +32,8 @@
                 </div>
                 <div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Status</p>
-                    <span class="px-2 py-1 rounded-full text-sm bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300">
+                    <span
+                        class="px-2 py-1 rounded-full text-sm bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300">
                         {{ ucfirst($penempatan->status) }}
                     </span>
                 </div>
@@ -49,7 +50,8 @@
         @if ($nilaiIndustri->count() > 0)
             @php
                 $rataIndustri = $nilaiIndustri->avg('nilai');
-                $gradeIndustri = $rataIndustri >= 85 ? 'A' : ($rataIndustri >= 70 ? 'B' : ($rataIndustri >= 60 ? 'C' : 'D'));
+                $gradeIndustri =
+                    $rataIndustri >= 85 ? 'A' : ($rataIndustri >= 70 ? 'B' : ($rataIndustri >= 60 ? 'C' : 'D'));
             @endphp
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -90,15 +92,18 @@
         @endphp
 
         @forelse($jurnalsSubmitted as $jurnal)
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border border-gray-100 dark:border-gray-700">
+            <div
+                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border border-gray-100 dark:border-gray-700">
                 <div class="flex flex-wrap items-center gap-4">
                     <h4 class="font-bold text-lg text-gray-800 dark:text-white">
                         {{ \Carbon\Carbon::parse($jurnal->tanggal)->format('d F Y') }}
                     </h4>
                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                        (Hari ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }})
+                        (Hari
+                        ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }})
                     </span>
-                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+                    <span
+                        class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
                         <i class="fas fa-check-circle mr-1"></i> Submitted
                     </span>
                 </div>
@@ -131,14 +136,18 @@
             z-index: 99999;
             display: none;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            padding: 16px;
+            padding: 24px 16px;
             animation: jmFadeIn 0.25s ease-out;
         }
+
         .jm-overlay.jm-show {
-            display: block;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
         }
 
         /* ===== PANEL / KOTAK MODAL ===== */
@@ -146,7 +155,7 @@
             position: relative;
             width: 100%;
             max-width: 640px;
-            margin: 40px auto;
+            margin: auto;
             background: #ffffff;
             border-radius: 20px;
             overflow: hidden;
@@ -154,7 +163,8 @@
             animation: jmZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             flex-direction: column;
-            max-height: calc(100vh - 80px);
+            max-height: calc(100vh - 48px);
+            max-height: calc(100dvh - 48px);
         }
 
         /* ===== HEADER MODAL ===== */
@@ -169,6 +179,7 @@
             flex-shrink: 0;
             overflow: hidden;
         }
+
         .jm-header::before {
             content: '';
             position: absolute;
@@ -180,6 +191,7 @@
             border-radius: 50%;
             filter: blur(20px);
         }
+
         .jm-header::after {
             content: '';
             position: absolute;
@@ -191,6 +203,7 @@
             border-radius: 50%;
             filter: blur(20px);
         }
+
         .jm-header-left {
             display: flex;
             align-items: center;
@@ -199,6 +212,7 @@
             position: relative;
             z-index: 1;
         }
+
         .jm-header-icon {
             width: 44px;
             height: 44px;
@@ -213,6 +227,7 @@
             color: #fff;
             font-size: 18px;
         }
+
         .jm-header-title {
             font-size: 16px;
             font-weight: 700;
@@ -223,6 +238,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
         .jm-header-subtitle {
             font-size: 12px;
             color: rgba(255, 255, 255, 0.85);
@@ -231,6 +247,7 @@
             align-items: center;
             gap: 6px;
         }
+
         .jm-close-btn {
             width: 36px;
             height: 36px;
@@ -248,6 +265,7 @@
             position: relative;
             z-index: 1;
         }
+
         .jm-close-btn:hover {
             background: rgba(255, 255, 255, 0.3);
             transform: rotate(90deg);
@@ -260,12 +278,15 @@
             flex: 1;
             background: #f9fafb;
         }
+
         .jm-body::-webkit-scrollbar {
             width: 6px;
         }
+
         .jm-body::-webkit-scrollbar-track {
             background: transparent;
         }
+
         .jm-body::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #6366f1, #8b5cf6);
             border-radius: 999px;
@@ -278,6 +299,7 @@
             gap: 10px;
             margin-bottom: 10px;
         }
+
         .jm-section-icon {
             width: 34px;
             height: 34px;
@@ -289,9 +311,19 @@
             color: #fff;
             font-size: 13px;
         }
-        .jm-icon-indigo { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
-        .jm-icon-purple { background: linear-gradient(135deg, #a855f7, #d946ef); }
-        .jm-icon-teal   { background: linear-gradient(135deg, #14b8a6, #10b981); }
+
+        .jm-icon-indigo {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        .jm-icon-purple {
+            background: linear-gradient(135deg, #a855f7, #d946ef);
+        }
+
+        .jm-icon-teal {
+            background: linear-gradient(135deg, #14b8a6, #10b981);
+        }
+
         .jm-section-title h4 {
             font-size: 14px;
             font-weight: 700;
@@ -299,6 +331,7 @@
             margin: 0;
             line-height: 1.3;
         }
+
         .jm-section-title p {
             font-size: 11px;
             color: #6b7280;
@@ -313,20 +346,24 @@
             gap: 10px;
             margin-bottom: 18px;
         }
+
         .jm-info-card {
             border-radius: 14px;
             padding: 12px 14px;
             border: 1px solid;
             transition: all 0.2s;
         }
+
         .jm-info-card.jm-info-indigo {
             background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
             border-color: #c7d2fe;
         }
+
         .jm-info-card.jm-info-green {
             background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
             border-color: #a7f3d0;
         }
+
         .jm-info-label {
             font-size: 10px;
             font-weight: 700;
@@ -337,8 +374,15 @@
             gap: 6px;
             margin-bottom: 6px;
         }
-        .jm-info-indigo .jm-info-label { color: #4f46e5; }
-        .jm-info-green  .jm-info-label { color: #059669; }
+
+        .jm-info-indigo .jm-info-label {
+            color: #4f46e5;
+        }
+
+        .jm-info-green .jm-info-label {
+            color: #059669;
+        }
+
         .jm-info-value {
             font-size: 14px;
             font-weight: 700;
@@ -347,6 +391,7 @@
             align-items: center;
             gap: 6px;
         }
+
         .jm-dot {
             width: 8px;
             height: 8px;
@@ -360,6 +405,7 @@
         .jm-block {
             margin-bottom: 18px;
         }
+
         .jm-content-box {
             background: #fff;
             border: 1px solid #e5e7eb;
@@ -372,6 +418,7 @@
             white-space: pre-wrap;
             word-break: break-word;
         }
+
         .jm-content-box.jm-content-aktivitas {
             border-left: 4px solid #6366f1;
             padding-left: 18px;
@@ -392,17 +439,20 @@
             position: relative;
             overflow: hidden;
         }
+
         .jm-doc-link:hover {
             border-color: #a855f7;
             box-shadow: 0 4px 16px rgba(168, 85, 247, 0.15);
             transform: translateY(-1px);
         }
+
         .jm-doc-left {
             display: flex;
             align-items: center;
             gap: 12px;
             min-width: 0;
         }
+
         .jm-doc-icon {
             width: 42px;
             height: 42px;
@@ -416,17 +466,20 @@
             flex-shrink: 0;
             box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
         }
+
         .jm-doc-title {
             font-size: 13px;
             font-weight: 700;
             color: #1f2937;
             margin: 0;
         }
+
         .jm-doc-sub {
             font-size: 11px;
             color: #6b7280;
             margin: 2px 0 0;
         }
+
         .jm-doc-arrow {
             width: 32px;
             height: 32px;
@@ -440,6 +493,7 @@
             flex-shrink: 0;
             transition: all 0.25s;
         }
+
         .jm-doc-link:hover .jm-doc-arrow {
             background: #a855f7;
             color: #fff;
@@ -460,6 +514,7 @@
             margin-left: auto;
             flex-shrink: 0;
         }
+
         .jm-comment-item {
             display: flex;
             gap: 10px;
@@ -470,10 +525,12 @@
             margin-bottom: 8px;
             transition: all 0.2s;
         }
+
         .jm-comment-item:hover {
             border-color: #5eead4;
             box-shadow: 0 2px 10px rgba(20, 184, 166, 0.08);
         }
+
         .jm-comment-avatar {
             width: 36px;
             height: 36px;
@@ -487,10 +544,12 @@
             flex-shrink: 0;
             box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
         }
+
         .jm-comment-content {
             flex: 1;
             min-width: 0;
         }
+
         .jm-comment-head {
             display: flex;
             justify-content: space-between;
@@ -499,6 +558,7 @@
             margin-bottom: 4px;
             flex-wrap: wrap;
         }
+
         .jm-comment-name {
             font-size: 12px;
             font-weight: 700;
@@ -508,6 +568,7 @@
             gap: 6px;
             margin: 0;
         }
+
         .jm-comment-name::after {
             content: '';
             width: 6px;
@@ -515,6 +576,7 @@
             border-radius: 50%;
             background: #14b8a6;
         }
+
         .jm-comment-time {
             font-size: 10px;
             color: #9ca3af;
@@ -522,6 +584,7 @@
             align-items: center;
             gap: 4px;
         }
+
         .jm-comment-text {
             font-size: 12px;
             color: #4b5563;
@@ -540,6 +603,7 @@
             border-radius: 14px;
             margin-bottom: 14px;
         }
+
         .jm-empty-icon {
             width: 52px;
             height: 52px;
@@ -552,12 +616,14 @@
             color: #9ca3af;
             font-size: 20px;
         }
+
         .jm-empty p {
             margin: 0;
             font-size: 12px;
             color: #6b7280;
             font-weight: 500;
         }
+
         .jm-empty small {
             display: block;
             font-size: 11px;
@@ -575,15 +641,21 @@
             color: #374151;
             margin-bottom: 8px;
         }
-        .jm-form-label i { color: #6366f1; }
+
+        .jm-form-label i {
+            color: #6366f1;
+        }
+
         .jm-form-row {
             display: flex;
             gap: 8px;
         }
+
         .jm-input-wrap {
             flex: 1;
             position: relative;
         }
+
         .jm-input {
             width: 100%;
             padding: 11px 12px 11px 36px;
@@ -597,12 +669,17 @@
             box-sizing: border-box;
             font-family: inherit;
         }
+
         .jm-input:focus {
             border-color: #6366f1;
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
         }
-        .jm-input::placeholder { color: #9ca3af; }
-        .jm-input-wrap > i {
+
+        .jm-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .jm-input-wrap>i {
             position: absolute;
             left: 12px;
             top: 50%;
@@ -611,6 +688,7 @@
             font-size: 13px;
             pointer-events: none;
         }
+
         .jm-submit {
             padding: 11px 20px;
             border-radius: 12px;
@@ -627,11 +705,15 @@
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
             white-space: nowrap;
         }
+
         .jm-submit:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 18px rgba(99, 102, 241, 0.5);
         }
-        .jm-submit:active { transform: translateY(0); }
+
+        .jm-submit:active {
+            transform: translateY(0);
+        }
 
         /* ===== FOOTER ===== */
         .jm-footer {
@@ -642,6 +724,7 @@
             justify-content: flex-end;
             flex-shrink: 0;
         }
+
         .jm-footer-btn {
             padding: 10px 20px;
             border-radius: 11px;
@@ -656,38 +739,156 @@
             gap: 6px;
             transition: all 0.2s;
         }
+
         .jm-footer-btn:hover {
             background: #f3f4f6;
             border-color: #9ca3af;
             transform: translateY(-1px);
         }
-        .jm-footer-btn i { color: #9ca3af; }
+
+        .jm-footer-btn i {
+            color: #9ca3af;
+        }
 
         /* ===== ANIMATIONS ===== */
         @keyframes jmFadeIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
+
         @keyframes jmZoomIn {
-            from { opacity: 0; transform: scale(0.94) translateY(20px); }
-            to   { opacity: 1; transform: scale(1) translateY(0); }
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
+
         @keyframes jmPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-            50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
         }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 640px) {
-            .jm-panel { margin: 16px auto; max-height: calc(100vh - 32px); }
-            .jm-overlay { padding: 8px; }
-            .jm-header { padding: 14px 16px; }
-            .jm-header-icon { width: 38px; height: 38px; font-size: 15px; }
-            .jm-header-title { font-size: 14px; }
-            .jm-body { padding: 14px; }
-            .jm-info-grid { grid-template-columns: 1fr; }
-            .jm-form-row { flex-direction: column; }
-            .jm-submit { width: 100%; justify-content: center; }
+            .jm-overlay {
+                padding: 12px 10px;
+                align-items: center;
+            }
+
+            .jm-panel {
+                border-radius: 16px;
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px);
+                margin: auto;
+            }
+
+            .jm-header {
+                padding: 14px 16px;
+                gap: 10px;
+            }
+
+            .jm-header-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 15px;
+            }
+
+            .jm-header-title {
+                font-size: 14px;
+                white-space: normal;
+                line-height: 1.3;
+            }
+
+            .jm-header-subtitle {
+                font-size: 11px;
+            }
+
+            .jm-body {
+                padding: 14px;
+            }
+
+            .jm-info-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .jm-section-title {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .jm-comment-badge {
+                margin-left: 0;
+            }
+
+            .jm-comment-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .jm-form-row {
+                flex-direction: column;
+            }
+
+            .jm-submit {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .jm-footer {
+                padding: 12px 14px;
+            }
+
+            .jm-footer-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Layar sangat sempit (HP kecil) */
+        @media (max-width: 380px) {
+            .jm-overlay {
+                padding: 8px 6px;
+            }
+
+            .jm-panel {
+                border-radius: 14px;
+            }
+
+            .jm-header-title {
+                font-size: 13px;
+            }
+
+            .jm-body {
+                padding: 12px;
+            }
+
+            .jm-content-box {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            .jm-comment-item {
+                padding: 10px;
+            }
         }
     </style>
 
@@ -696,7 +897,8 @@
     {{-- ============================================= --}}
     <div id="jm-modal-container">
         @foreach ($jurnalsSubmitted as $jurnal)
-            <div id="jm-modal-{{ $jurnal->id }}" class="jm-overlay" onclick="if(event.target===this)closeJurnalModal({{ $jurnal->id }})">
+            <div id="jm-modal-{{ $jurnal->id }}" class="jm-overlay"
+                onclick="if(event.target===this)closeJurnalModal({{ $jurnal->id }})">
                 <div class="jm-panel">
 
                     {{-- HEADER --}}
@@ -758,7 +960,10 @@
                         {{-- DOKUMENTASI --}}
                         @if ($jurnal->dokumentasi)
                             @php
-                                $isUrl = \Illuminate\Support\Str::startsWith($jurnal->dokumentasi, ['http://', 'https://']);
+                                $isUrl = \Illuminate\Support\Str::startsWith($jurnal->dokumentasi, [
+                                    'http://',
+                                    'https://',
+                                ]);
                             @endphp
                             <div class="jm-block">
                                 <div class="jm-section-title">
@@ -771,7 +976,7 @@
                                     </div>
                                 </div>
                                 <a href="{{ $isUrl ? $jurnal->dokumentasi : route('jurnal.dokumentasi', $jurnal) }}"
-                                   target="_blank" rel="noopener" class="jm-doc-link">
+                                    target="_blank" rel="noopener" class="jm-doc-link">
                                     <div class="jm-doc-left">
                                         <div class="jm-doc-icon">
                                             <i class="fas {{ $isUrl ? 'fa-link' : 'fa-image' }}"></i>
@@ -870,7 +1075,7 @@
     {{-- ============================================= --}}
     <script>
         // Pindahkan container modal ke body agar tidak terpotong layout
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const container = document.getElementById('jm-modal-container');
             if (container) {
                 document.body.appendChild(container);
@@ -894,7 +1099,7 @@
         }
 
         // Tutup semua modal jika tekan ESC
-        document.addEventListener('keydown', function (event) {
+        document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 document.querySelectorAll('.jm-overlay.jm-show').forEach(modal => {
                     const id = modal.id.replace('jm-modal-', '');

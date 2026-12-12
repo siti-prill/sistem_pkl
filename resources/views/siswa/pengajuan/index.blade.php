@@ -129,28 +129,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                            {{-- ✅ Tambahan: Pemberitahuan Logout & Login Ulang (Diterima) --}}
-                            <div class="card border-warning mt-3 mb-0" id="notif-logout-diterima"
-                                style="display:block !important; visibility:visible !important; opacity:1 !important;">
-                                <div class="card-body">
-                                    <h5 class="text-warning mb-2">
-                                        <i class="fas fa-sign-out-alt me-2"></i> Silakan Logout dan Login Ulang
-                                    </h5>
-                                    <p class="mb-2">
-                                        Pengajuan Anda telah <strong>DITERIMA</strong>. Silakan keluar dari akun Anda,
-                                        lalu masuk kembali agar dapat diakses dan mengisi jurnal pkl anda
-                                    </p>
-                                    <hr>
-                                    <p class="mb-0">Klik tombol di bawah ini untuk keluar dari akun Anda:</p>
-                                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                        @csrf
-                                        <button type="submit" class="btn btn-danger mt-2">
-                                            <i class="fas fa-sign-out-alt me-1"></i> Logout Sekarang
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
                         @endif
                     @endif
 

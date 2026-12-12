@@ -143,8 +143,8 @@
 
                 <!-- Card 6: Pengajuan Tempat PKL -->
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <div class="feature-card h-100" role="button" data-bs-toggle="modal"
-                        data-bs-target="#featureModal" data-feature="pengajuan">
+                    <div class="feature-card h-100" role="button" data-bs-toggle="modal" data-bs-target="#featureModal"
+                        data-feature="pengajuan">
                         <div class="feature-icon bg-primary bg-opacity-10 text-primary">
                             <i class="fas fa-paper-plane"></i>
                         </div>
@@ -174,11 +174,11 @@
                         <div class="feature-icon bg-warning bg-opacity-10 text-warning">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <h5>Monitoring & Laporan</h5>
+                        <h5>Monitoring</h5>
                         <p>Pantau aktivitas siswa dan cetak laporan jurnal & nilai dalam PDF.</p>
                         <span class="detail-link"><i class="fas fa-arrow-right me-1"></i>Selengkapnya</span>
                     </div>
-                </div>                
+                </div>
 
                 <!-- Card 4: Bimbingan Online -->
                 <div class="col-12 col-sm-6 col-lg-4">
@@ -208,8 +208,8 @@
 
                 <!-- Card 2: Mitra Industri -->
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <div class="feature-card h-100" role="button" data-bs-toggle="modal" data-bs-target="#featureModal"
-                        data-feature="industri">
+                    <div class="feature-card h-100" role="button" data-bs-toggle="modal"
+                        data-bs-target="#featureModal" data-feature="industri">
                         <div class="feature-icon bg-success bg-opacity-10 text-success">
                             <i class="fas fa-building"></i>
                         </div>
@@ -377,22 +377,27 @@
                             style="width:70px; height:70px; border-radius:18px; font-size:30px; display:flex; align-items:center; justify-content:center;">
                             <i class="fas fa-info-circle"></i>
                         </div>
-                        <h4 class="fw-bold mt-3" style="color:#1a1a2e;">Tentang Sistem PKL</h4>
+                        <h4 class="fw-bold mt-3" style="color:#1a1a2e;">Tentang Lentera</h4>
                     </div>
 
                     <div class="row g-4">
-                        <div class="col-md-6">
+                        <!-- Full width: Apa itu LENTERA? -->
+                        <div class="col-12">
                             <div class="p-3 bg-light rounded-4 h-100">
                                 <h6 class="fw-bold text-primary">
-                                    <i class="fas fa-graduation-cap me-2"></i>Apa itu Sistem PKL?
+                                    <i class="fas fa-graduation-cap me-2"></i>Apa itu LENTERA?
                                 </h6>
                                 <p class="text-muted mb-0" style="font-size:0.95rem;">
-                                    Sistem PKL adalah sebuah
-                                    Sistem Informasi Manajemen berbasis web yang dirancang khusus untuk mengelola
+                                    LENTERA adalah sebuah
+                                    Sistem Informasi Manajemen berbasis web untuk mengelola
                                     seluruh proses magang atau PKL di sekolah secara terintegrasi, digital, dan efisien.
+                                    LENTERA itu sendiri adalah proyek kelompok 6 XII RPL. Sistem ini dirancang dan
+                                    diimplementasikan secara teknis oleh Siti sebagai pengembang utama.
                                 </p>
                             </div>
                         </div>
+
+                        <!-- 2-column grid: Tujuan, Pengguna, Dibuat Oleh -->
                         <div class="col-md-6">
                             <div class="p-3 bg-light rounded-4 h-100">
                                 <h6 class="fw-bold text-success">
@@ -407,24 +412,43 @@
                         </div>
                         <div class="col-md-6">
                             <div class="p-3 bg-light rounded-4 h-100">
-                                <h6 class="fw-bold text-warning">
-                                    <i class="fas fa-users me-2"></i>Pengguna
+                                <h6 class="fw-bold text-danger">
+                                    <i class="fas fa-heart me-2"></i>Tim Pengembang
                                 </h6>
                                 <ul class="text-muted mb-0" style="font-size:0.95rem; padding-left:20px;">
-                                    <li><strong>Admin</strong> - Mengelola seluruh data</li>
-                                    <li><strong>Guru</strong> - Membimbing dan menilai siswa</li>
-                                    <li><strong>Siswa</strong> - Mengajukan PKL dan membuat jurnal</li>
-                                    <li><strong>Industri</strong> - Menilai siswa PKL langsung dari web</li>
+                                    <li><strong>Siti</strong> - Full-Stack Developer</li>
+                                    <li><strong>Nazhwa Humayra</strong> - Komunikator &amp; UI/UX</li>
+                                    <li><strong>Aldo Diali Putra</strong> - Anggota Tim</li>
+                                    <li><strong>Muhammad Tahmid</strong> - Anggota Tim</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="p-3 bg-light rounded-4 h-100">
-                                <h6 class="fw-bold text-danger">
-                                    <i class="fas fa-heart me-2"></i>Dibuat Oleh:
+                                <h6 class="fw-bold text-warning">
+                                    <i class="fas fa-users me-2"></i>Pengguna
                                 </h6>
                                 <ul class="text-muted mb-0" style="font-size:0.95rem; padding-left:20px;">
-                                    <li><strong>Siti</strong> - Backend Developer</li>
+                                    <li><strong>Admin</strong> - Mengelola seluruh data sistem dan akun pengguna</li>
+                                    <li><strong>Guru</strong> - Membimbing, memantau jurnal, dan menilai siswa</li>
+                                    <li><strong>Siswa</strong> - Mengajukan PKL dan mengisi jurnal harian</li>
+                                    <li><strong>Industri</strong> - Menilai siswa PKL langsung dari web</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-4 h-100">
+                                <h6 class="fw-bold text-info">
+                                    <i class="fas fa-shield-alt me-2"></i>Komitmen Kami
+                                </h6>
+                                <ul class="text-muted mb-0" style="font-size:0.95rem; padding-left:20px;">
+                                    <li><strong>Keamanan data:</strong> Kami tidak menjual atau membagikan data pengguna
+                                        kepada pihak ketiga tanpa izin. </li>
+                                    <li><strong>Transparansi:</strong> Laporan bug dan masukan dapat dikirim melalui
+                                        email resmi.</li>
+                                    <li><strong>Perbaikan berkelanjutan:</strong> Sistem diperbarui secara berkala
+                                        berdasarkan masukan pengguna.</li>
                                 </ul>
                             </div>
                         </div>

@@ -14,12 +14,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- CUSTOM CSS -->
     <!-- Memuat style.css bawaan Anda -->
     <link rel="stylesheet" href="/css/style.css?v={{ @filemtime(public_path('css/style.css')) }}">
     <!-- Memuat dashboard.css (CSS baru yang kita buat kemarin) -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> --}}
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -64,7 +64,8 @@
 
                     <!-- User Info -->
                     <div class="dropdown">
-                        <button type="button" class="user-info text-decoration-none border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button type="button" class="user-info text-decoration-none border-0 bg-transparent"
+                            data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="avatar">
                                 {{-- Menggunakan nullsafe operator (PHP 8) --}}
                                 {{ strtoupper(substr(Auth::user()?->name ?? 'G', 0, 1)) }}
@@ -75,28 +76,28 @@
 
                         <ul class="dropdown-menu dropdown-menu-end">
                             @auth
-                            <li>
-                                <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                                    <i class="fas fa-user me-2"></i> Profile
-                                </a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item text-danger">
-                                        <i class="fas fa-sign-out-alt me-2"></i> Logout
-                                    </button>
-                                </form>
-                            </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                        <i class="fas fa-user me-2"></i> Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
                             @else
-                            <li>
-                                <a class="dropdown-item" href="{{ route('login') }}">
-                                    <i class="fas fa-sign-in-alt me-2"></i> Login
-                                </a>
-                            </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('login') }}">
+                                        <i class="fas fa-sign-in-alt me-2"></i> Login
+                                    </a>
+                                </li>
                             @endauth
                         </ul>
                     </div>
@@ -140,9 +141,11 @@
 
     <!-- ============ SCRIPTS ============ -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
-        // Cek jika ada session 'error' dari Controller
+        // ========================================
+        // NOTIFIKASI SESSION
+        // ========================================
         @if (session('error'))
             Swal.fire({
                 icon: 'warning',
@@ -153,7 +156,6 @@
             });
         @endif
 
-        // Cek jika ada session 'success' (opsional untuk notifikasi sukses)
         @if (session('success'))
             Swal.fire({
                 icon: 'success',
@@ -164,11 +166,13 @@
             });
         @endif
 
-        // Toggle Sidebar
+        // ========================================
+        // TOGGLE SIDEBAR
+        // ========================================
         function toggleSidebar() {
             document.querySelector('.sidebar').classList.toggle('show');
             const overlay = document.querySelector('.sidebar-overlay');
-            if(overlay) overlay.classList.toggle('show');
+            if (overlay) overlay.classList.toggle('show');
         }
 
         // Close sidebar on outside click (mobile)
@@ -181,13 +185,15 @@
                 if (sidebar && toggleBtn) {
                     if (!sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
                         sidebar.classList.remove('show');
-                        if(overlay) overlay.classList.remove('show');
+                        if (overlay) overlay.classList.remove('show');
                     }
                 }
             }
         });
 
-        // Toggle Theme
+        // ========================================
+        // TOGGLE THEME
+        // ========================================
         function toggleTheme() {
             const body = document.body;
             const icon = document.getElementById('themeIcon');
@@ -233,7 +239,9 @@
             }, 5000);
         });
 
-        // Confirm Delete
+        // ========================================
+        // CONFIRM DELETE
+        // ========================================
         function confirmDelete(event) {
             if (!confirm('Apakah Anda yakin ingin menghapus data ini?')) {
                 event.preventDefault();
@@ -242,12 +250,16 @@
             return true;
         }
 
-        // Format number
+        // ========================================
+        // FORMAT NUMBER
+        // ========================================
         function formatNumber(num) {
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
-        // Scroll Reveal Animation
+        // ========================================
+        // SCROLL REVEAL ANIMATION
+        // ========================================
         (function() {
             const cards = document.querySelectorAll('.card');
             if (!cards.length) return;
@@ -283,6 +295,33 @@
                 if (el.classList.contains('reveal')) observer.observe(el);
             });
         })();
+
+        // ========================================
+        // KONFIRMASI LOGOUT (POST + CSRF aman)
+        // ========================================
+        // Trigger konfirmasi untuk tombol logout di sidebar (berupa <a>)
+        document.addEventListener('click', function(e) {
+            var btn = e.target.closest('#sidebar-logout-btn');
+            if (!btn) return;
+
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Yakin ingin keluar?',
+                text: 'Anda akan keluar dari sesi ini.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, keluar',
+                cancelButtonText: 'Batal'
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    var form = document.getElementById('logout-form');
+                    if (form) form.submit();
+                }
+            });
+        });
     </script>
 
     @stack('scripts')

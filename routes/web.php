@@ -57,7 +57,13 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('guru', GuruController::class);
         Route::resource('siswa', SiswaController::class);
         Route::resource('industri', IndustriController::class);
-        Route::resource('penempatan', PenempatanController::class);
+        Route::resource('penempatan', PenempatanController::class)->except(['index', 'create']);
+
+        // Route penyelamat: jika ada request GET nyasar ke /admin/penempatan
+        Route::get('/penempatan', function () {
+            return redirect()->route('admin.pengajuan.index')
+                ->with('info', 'Halaman daftar penempatan tidak tersedia. Silakan kelola melalui menu Pengajuan.');
+        })->name('penempatan.redirect');
 
         // Route Template Penilaian
         Route::resource('template-penilaian', \App\Http\Controllers\Admin\TemplatePenilaianController::class);
@@ -83,7 +89,6 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/guru/import', [\App\Http\Controllers\Admin\ImportController::class, 'importGuru'])->name('guru.import');
         Route::post('/siswa/import', [\App\Http\Controllers\Admin\ImportController::class, 'importSiswa'])->name('siswa.import');
         Route::post('/industri/import', [\App\Http\Controllers\Admin\ImportController::class, 'importIndustri'])->name('industri.import');
-
     });
 
     // ==================== SISWA ROUTES ====================

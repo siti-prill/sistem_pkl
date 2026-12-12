@@ -85,7 +85,6 @@
                             </select>
                         </div>
 
-                        <!-- TEMPAT DITERIMA: otomatis dari wilayah industri saat penempatan -->
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Tempat Diterima</label>
                             <div class="form-control bg-light">
@@ -106,6 +105,7 @@
                         <button type="submit" class="btn btn-primary" {{ $pengajuan->penempatan_id ? 'disabled' : '' }}>
                             <i class="fas fa-save me-2"></i> Simpan Perubahan
                         </button>
+                        {{-- Kembali diarahkan ke route pengajuan.index (aman karena route pengajuan masih ada) --}}
                         <a href="{{ route('admin.pengajuan.index') }}" class="btn btn-secondary">
                             <i class="fas fa-arrow-left me-2"></i> Kembali
                         </a>
@@ -121,9 +121,7 @@
             </div>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- INFO PENEMPATAN - TAMPIL JIKA SUDAH ADA PENEMPATAN -->
-        <!-- ============================================================ -->
+        <!-- INFO PENEMPATAN -->
         @if (!is_null($pengajuan->penempatan_id) && $pengajuan->penempatan)
             <hr>
             <div class="mt-4">
@@ -186,9 +184,7 @@
             </div>
         @endif
 
-        <!-- ============================================================ -->
-        <!-- FORM PENEMPATAN - MUNCUL JIKA STATUS DITERIMA ATAU DITOLAK -->
-        <!-- ============================================================ -->
+        <!-- FORM PENEMPATAN -->
         @if (($pengajuan->status == 'diterima' || $pengajuan->status == 'ditolak') && is_null($pengajuan->penempatan_id))
             <div class="mt-4">
                 <div class="card border-primary">
@@ -209,7 +205,6 @@
                             <input type="hidden" name="siswa_id" value="{{ $pengajuan->siswa_id }}">
 
                             <div class="row">
-                                <!-- INDUSTRI -->
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-building me-1"></i> Industri <span class="text-danger">*</span>
@@ -252,7 +247,6 @@
                                     @enderror
                                 </div>
 
-                                <!-- GURU PEMBIMBING -->
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-chalkboard-teacher me-1"></i> Guru Pembimbing <span
@@ -272,7 +266,6 @@
                                     @enderror
                                 </div>
 
-                                <!-- STATUS PENEMPATAN -->
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-info-circle me-1"></i> Status Penempatan
@@ -286,7 +279,6 @@
                                     <input type="hidden" name="status" value="aktif">
                                 </div>
 
-                                <!-- TANGGAL MULAI -->
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-calendar-alt me-1"></i> Tanggal Mulai <span
@@ -299,7 +291,6 @@
                                     @enderror
                                 </div>
 
-                                <!-- TANGGAL SELESAI -->
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">
                                         <i class="fas fa-calendar-check me-1"></i> Tanggal Selesai <span
@@ -332,15 +323,8 @@
 @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // ============================================
-            // 1. DATA INDUSTRI & VALIDASI
-            // ============================================
-            // JSON_HEX_* mencegah breakout string/HTML dari nama perusahaan (stored XSS)
             const industriData = {!! json_encode($industriDataJs, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!};
 
-            // ============================================
-            // 2. TOGGLE INDUSTRI LAINNYA
-            // ============================================
             const industriSelect = document.getElementById('industriSelect');
             const industriLainnyaInput = document.getElementById('industriLainnyaInput');
 
@@ -361,9 +345,6 @@
                 industriSelect.addEventListener('change', toggleIndustriLainnya);
             }
 
-            // ============================================
-            // 3. FUNGSI ALERT
-            // ============================================
             function showAlert(message, type) {
                 type = type || 'info';
                 let alertDiv = document.getElementById('customAlert');
@@ -390,9 +371,6 @@
                 }, 5000);
             }
 
-            // ============================================
-            // 4. VALIDASI SEBELUM SUBMIT PENEMPATAN
-            // ============================================
             const formPenempatan = document.getElementById('formPenempatan');
             if (formPenempatan) {
                 formPenempatan.addEventListener('submit', function(e) {
@@ -403,7 +381,6 @@
                         return false;
                     }
 
-                    // Jika pilih "Lainnya", validasi input lokasi
                     if (industriSelect.value === 'lainnya') {
                         const lainnyaInput = document.getElementById('industriLainnyaInput');
                         if (!lainnyaInput.value.trim()) {

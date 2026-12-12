@@ -162,16 +162,16 @@
                         <a href="{{ route('laporan.pkl') }}"
                             class="nav-link {{ request()->routeIs('laporan.pkl*') ? 'active' : '' }}">
                             <i class="fas fa-clipboard-list"></i>
-                            <span>Laporan PKL</span>
+                            <span>Penilaian PKL</span>
                         </a>
                     </div>
                 @else
                     <div class="nav-item">
                         <a href="javascript:void(0)" class="nav-link opacity-50 cursor-not-allowed"
-                            title="Laporan PKL tersedia setelah penilaian"
-                            onclick="Swal.fire({icon: 'warning', title: 'Akses Ditolak', text: 'Laporan PKL belum tersedia. Menunggu penilaian dari pihak industri atau guru.'});">
+                            title="Penilaian PKL tersedia setelah dilakukan pengisian nilai"
+                            onclick="Swal.fire({icon: 'warning', title: 'Akses Ditolak', text: 'Penilaian PKL belum tersedia. Menunggu penilaian dari pihak industri atau guru.'});">
                             <i class="fas fa-lock"></i>
-                            <span>Laporan PKL</span>
+                            <span>Penilaian PKL</span>
                         </a>
                     </div>
                 @endif
@@ -190,12 +190,12 @@
                 </div>
 
                 <div class="nav-item">
-                    <a href="#" class="nav-link"
-                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    <a href="#" class="nav-link" id="sidebar-logout-btn">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>
                     </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;"
+                        data-logout-form>
                         @csrf
                     </form>
                 </div>

@@ -39,9 +39,9 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.penempatan.*') ? 'active' : '' }}"
-                                href="{{ route('admin.penempatan.index') }}">
-                                <i class="fas fa-people-arrows me-1"></i> Penempatan
+                            <a class="nav-link {{ request()->routeIs('admin.pengajuan.*') ? 'active' : '' }}"
+                                href="{{ route('admin.pengajuan.index') }}">
+                                <i class="fas fa-map-marker-alt me-2"></i> Penempatan
                             </a>
                         </li>
                     @elseif(auth()->user()?->role == 'guru')
@@ -90,7 +90,8 @@
 
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <button type="button" onclick="toggleTheme()" class="btn btn-outline-light btn-sm me-2" id="themeToggle">
+                    <button type="button" onclick="toggleTheme()" class="btn btn-outline-light btn-sm me-2"
+                        id="themeToggle">
                         <i class="fas fa-moon" id="themeIcon"></i>
                     </button>
                 </li>
@@ -106,7 +107,7 @@
                                 <hr class="dropdown-divider">
                             </li>
                             <li>
-                                <form action="{{ route('logout') }}" method="POST">
+                                <form action="{{ route('logout') }}" method="POST" data-logout-form>
                                     @csrf
                                     <button type="submit" class="dropdown-item">
                                         <i class="fas fa-sign-out-alt me-2"></i> Logout

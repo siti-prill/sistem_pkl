@@ -3,9 +3,22 @@
 @section('title', 'Detail Penempatan PKL')
 
 @section('content')
+@php
+    $pengajuanTerkait = \App\Models\PengajuanPkl::where(
+        'penempatan_id',
+        $penempatan->id
+    )->first();
+
+    $tanggalMulai = \Carbon\Carbon::parse($penempatan->tanggal_mulai);
+    $tanggalSelesai = \Carbon\Carbon::parse($penempatan->tanggal_selesai);
+
+    $lamaPkl = $tanggalMulai->diffInDays($tanggalSelesai) + 1;
+@endphp
+
 <div class="animate-fadeIn">
     <div class="flex items-center mb-6">
-        <a href="{{ route('admin.penempatan.index') }}" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 mr-4">
+        {{-- Isi dari kode kedua: balik ke pengajuan kalau ada, kalau gak ada balik ke previous --}}
+        <a href="{{ $pengajuanTerkait ? route('admin.pengajuan.show', $pengajuanTerkait->id) : url()->previous() }}" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 mr-4">
             <i class="fas fa-arrow-left text-xl"></i>
         </a>
         <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
@@ -34,13 +47,13 @@
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Tanggal Mulai</h3>
                     <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                        {{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d F Y') }}
+                        {{ $tanggalMulai->translatedFormat('d F Y') }}
                     </p>
                 </div>
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Tanggal Selesai</h3>
                     <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                        {{ \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d F Y') }}
+                        {{ $tanggalSelesai->translatedFormat('d F Y') }}
                     </p>
                 </div>
                 <div>
@@ -62,16 +75,16 @@
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Lama PKL</h3>
                     <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                        {{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays($penempatan->tanggal_selesai) + 1 }} Hari
+                        {{ $lamaPkl }} Hari
                     </p>
                 </div>
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Dibuat</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">{{ $penempatan->created_at->format('d F Y H:i') }}</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">{{ $penempatan->created_at->translatedFormat('d F Y H:i') }}</p>
                 </div>
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Diupdate</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">{{ $penempatan->updated_at->format('d F Y H:i') }}</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">{{ $penempatan->updated_at->translatedFormat('d F Y H:i') }}</p>
                 </div>
             </div>
 
