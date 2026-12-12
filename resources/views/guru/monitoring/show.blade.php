@@ -1058,13 +1058,6 @@
                             </form>
                         </div>
                     </div>
-
-                    {{-- FOOTER --}}
-                    <div class="jm-footer">
-                        <button type="button" class="jm-footer-btn" onclick="closeJurnalModal({{ $jurnal->id }})">
-                            <i class="fas fa-times-circle"></i> Tutup
-                        </button>
-                    </div>
                 </div>
             </div>
         @endforeach

@@ -126,18 +126,18 @@
                 </div>
             @endif
 
-            {{-- ========== BAGIAN LAPORAN untuk GURU ========== --}}
-            @if (auth()->user()?->role == 'guru')
-                <div class="menu-label">Laporan</div>
+            {{-- ========== TATA CARA LAPORAN — Admin & Siswa ========== --}}
+                @if (in_array(auth()->user()?->role, ['admin', 'siswa']))
+                    <div class="menu-label">Panduan</div>
 
-                <div class="nav-item">
-                    <a href="{{ route('laporan.pkl') }}"
-                        class="nav-link {{ request()->routeIs('laporan.pkl*') ? 'active' : '' }}">
-                        <i class="fas fa-clipboard-list"></i>
-                        <span>Laporan PKL</span>
-                    </a>
-                </div>
-            @endif
+                    <div class="nav-item">
+                        <a href="{{ route('tata-cara.index') }}"
+                            class="nav-link {{ request()->routeIs('tata-cara.*') ? 'active' : '' }}">
+                            <i class="fas fa-book-open"></i>
+                            <span>Tata Cara Laporan</span>
+                        </a>
+                    </div>
+                @endif
 
             {{-- BAGIAN LAPORAN untuk SISWA --}}
             @if (auth()->user()?->role == 'siswa')

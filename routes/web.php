@@ -17,6 +17,7 @@ use App\Http\Controllers\Siswa\PengajuanController as SiswaPengajuanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginSiswaController;
 use App\Http\Controllers\LoginIndustriController;
+use App\Http\Controllers\TataCaraController;
 
 // Landing Page (Publik)
 Route::get('/', [LandingPageController::class, 'index'])->name('landing');
@@ -35,6 +36,11 @@ Route::post('/konfirmasi-password', [\App\Http\Controllers\Auth\TwoStepLoginCont
 Route::post('/konfirmasi-password/batal', [\App\Http\Controllers\Auth\TwoStepLoginController::class, 'cancel'])->name('password.twostep.cancel');
 
 Route::middleware(['auth'])->group(function () {
+
+    Route::get('/tata-cara', [TataCaraController::class, 'index'])->name('tata-cara.index');
+    Route::post('/tata-cara', [TataCaraController::class, 'store'])->middleware('role:admin')->name('tata-cara.store');
+    Route::put('/tata-cara/{id}', [TataCaraController::class, 'update'])->middleware('role:admin')->name('tata-cara.update');
+    Route::delete('/tata-cara/{id}', [TataCaraController::class, 'destroy'])->middleware('role:admin')->name('tata-cara.destroy');
 
     // Route Dashboard (Fallback) - tetap untuk redirect setelah login
     Route::get('/dashboard', function () {
