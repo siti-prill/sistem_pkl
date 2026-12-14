@@ -416,7 +416,7 @@
                                     <i class="fas fa-heart me-2"></i>Tim Pengembang
                                 </h6>
                                 <ul class="text-muted mb-0" style="font-size:0.95rem; padding-left:20px;">
-                                    <li><strong>Siti</strong> - Full-Stack Developer</li>
+                                    <li><strong>Siti</strong> - Back-End Developer</li>
                                     <li><strong>Nazhwa Humayra</strong> - Komunikator &amp; UI/UX</li>
                                     <li><strong>Aldo Diali Putra</strong> - Anggota Tim</li>
                                     <li><strong>Muhammad Tahmid</strong> - Anggota Tim</li>

@@ -58,4 +58,8 @@ class PenempatanPkl extends Model
     {
         return $this->hasOne(NilaiKesimpulan::class, 'penempatan_id');
     }
+    public function absens()
+    {
+        return $this->hasMany(\App\Models\Absen::class, 'penempatan_id');
+    }
 }

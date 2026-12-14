@@ -124,6 +124,12 @@ class SiswaController extends Controller
             ]);
         });
 
+        if ($siswa->pengajuan) {
+            $siswa->pengajuan->update([
+                'alamat' => $request->alamat,
+            ]);
+        }
+
         return redirect()->route('admin.siswa.index')
             ->with('success', 'Data siswa berhasil diupdate.');
     }

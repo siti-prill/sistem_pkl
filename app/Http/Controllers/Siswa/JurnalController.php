@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Siswa;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\JurnalRequest;
+use App\Models\Absen;
 use App\Models\JurnalHarian;
 use App\Models\PenempatanPkl;
 use Illuminate\Http\Request;
@@ -24,27 +25,34 @@ class JurnalController extends Controller
 
         if (!$penempatan) {
             return view('siswa.jurnal.index', [
-                'jurnals' => collect([]),
-                'penempatan' => null
+                'jurnals'    => collect([]),
+                'absens'     => collect([]),
+                'penempatan' => null,
             ])->with('error', 'Anda belum memiliki penempatan PKL aktif.');
         }
 
         $query = JurnalHarian::with('komentarJurnal.guru')
             ->where('penempatan_id', $penempatan->id);
 
-        // Filter by date
         if ($request->has('tanggal') && $request->tanggal != '') {
             $query->whereDate('tanggal', $request->tanggal);
         }
 
-        // Filter by status
         if ($request->has('status') && $request->status != '') {
             $query->where('status', $request->status);
         }
 
         $jurnals = $query->orderBy('tanggal', 'desc')->paginate(10);
 
-        return view('siswa.jurnal.index', compact('jurnals', 'penempatan'));
+        $absenQuery = Absen::where('penempatan_id', $penempatan->id);
+
+        if ($request->has('tanggal') && $request->tanggal != '') {
+            $absenQuery->whereDate('tanggal', $request->tanggal);
+        }
+
+        $absens = $absenQuery->orderBy('tanggal', 'desc')->get();
+
+        return view('siswa.jurnal.index', compact('jurnals', 'penempatan', 'absens'));
     }
 
     public function create()
@@ -67,7 +75,6 @@ class JurnalController extends Controller
         return view('siswa.jurnal.create', compact('penempatan'));
     }
 
-
     public function store(JurnalRequest $request)
     {
         $siswa = auth()->user()->siswa;
@@ -76,7 +83,6 @@ class JurnalController extends Controller
             abort(403, 'Data siswa tidak ditemukan.');
         }
 
-        // Ambil penempatan aktif milik siswa yang login
         $penempatan = PenempatanPkl::where('siswa_id', $siswa->id)
             ->where('status', 'aktif')
             ->first();
@@ -87,25 +93,16 @@ class JurnalController extends Controller
         }
 
         $data = $request->validated();
-
-        // Status mengikuti pilihan siswa
         $data['penempatan_id'] = $penempatan->id;
-        $data['status'] = $request->input('status') === 'submitted'
-            ? 'submitted'
-            : 'draft';
+        $data['status'] = $request->input('status') === 'submitted' ? 'submitted' : 'draft';
+        $data['dokumentasi'] = !empty($data['dokumentasi']) ? $data['dokumentasi'] : null;
 
-        $data['dokumentasi'] = !empty($data['dokumentasi'])
-            ? $data['dokumentasi']
-            : null;
-
-        // Cek jurnal ganda berdasarkan tanggal
         $exists = JurnalHarian::where('penempatan_id', $penempatan->id)
             ->whereDate('tanggal', $data['tanggal'])
             ->exists();
 
         if ($exists) {
-            return back()->withInput()
-                ->with('error', 'Jurnal untuk tanggal ini sudah ada.');
+            return back()->withInput()->with('error', 'Jurnal untuk tanggal ini sudah ada.');
         }
 
         try {
@@ -113,18 +110,15 @@ class JurnalController extends Controller
                 JurnalHarian::create($data);
             });
         } catch (\Illuminate\Database\QueryException $e) {
-            return back()->withInput()
-                ->with('error', 'Jurnal untuk tanggal ini sudah ada.');
+            return back()->withInput()->with('error', 'Jurnal untuk tanggal ini sudah ada.');
         }
 
         $pesan = $data['status'] === 'submitted'
             ? 'Jurnal berhasil dikirim ke guru pembimbing.'
             : 'Jurnal berhasil disimpan sebagai draft.';
 
-        return redirect()->route('siswa.jurnal.index')
-            ->with('success', $pesan);
+        return redirect()->route('siswa.jurnal.index')->with('success', $pesan);
     }
-
 
     public function show(JurnalHarian $jurnal)
     {
@@ -153,17 +147,13 @@ class JurnalController extends Controller
                 ->with('error', 'Jurnal yang sudah disubmit tidak dapat diupdate.');
         }
 
-        // Buang field yang tidak boleh diubah dari input user
-        // (penempatan_id tidak bisa dipindahkan ke penempatan orang lain)
         $data = $request->validated();
         unset($data['penempatan_id'], $data['status']);
-
         $data['dokumentasi'] = !empty($data['dokumentasi']) ? $data['dokumentasi'] : null;
 
         $jurnal->update($data);
 
-        return redirect()->route('siswa.jurnal.index')
-            ->with('success', 'Jurnal berhasil diupdate.');
+        return redirect()->route('siswa.jurnal.index')->with('success', 'Jurnal berhasil diupdate.');
     }
 
     public function destroy(JurnalHarian $jurnal)
@@ -177,8 +167,7 @@ class JurnalController extends Controller
 
         $jurnal->delete();
 
-        return redirect()->route('siswa.jurnal.index')
-            ->with('success', 'Jurnal berhasil dihapus.');
+        return redirect()->route('siswa.jurnal.index')->with('success', 'Jurnal berhasil dihapus.');
     }
 
     public function submit(Request $request, JurnalHarian $jurnal)
@@ -191,13 +180,11 @@ class JurnalController extends Controller
 
         $jurnal->update(['status' => 'submitted']);
 
-        return redirect()->route('siswa.jurnal.index')
-            ->with('success', 'Jurnal berhasil disubmit.');
+        return redirect()->route('siswa.jurnal.index')->with('success', 'Jurnal berhasil disubmit.');
     }
 
     public function dokumentasi(JurnalHarian $jurnal)
     {
-        // Akses via route siswa; delegasi ke controller umum agar perilaku konsisten (data lama)
         return app(\App\Http\Controllers\JurnalDokumentasiController::class)($jurnal);
     }
 

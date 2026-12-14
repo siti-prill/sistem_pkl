@@ -70,6 +70,12 @@ class PengajuanController extends Controller
                 ->with('error', 'Data siswa tidak ditemukan.');
         }
 
+        if ($request->filled('alamat')) {
+            $siswa->update([
+                'alamat' => $request->alamat,
+            ]);
+        }
+
         // Cegah duplikat: hanya boleh punya 1 pengajuan aktif (pending/diterima).
         // Cek di server (bukan hanya di form create) agar tidak bisa di-bypass POST langsung.
         $existing = PengajuanPkl::where('siswa_id', $siswa->id)->latest()->first();

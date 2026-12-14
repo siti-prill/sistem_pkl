@@ -20,9 +20,14 @@
                 </h2>
                 <p class="text-muted">Catat aktivitas harian selama PKL</p>
             </div>
-            <a href="{{ route('siswa.jurnal.create') }}" class="btn btn-primary">
-                <i class="fas fa-plus me-2"></i> Buat Jurnal
-            </a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('siswa.jurnal.create') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i> Buat Jurnal
+                </a>
+                <a href="{{ route('siswa.absensi.create') }}" class="btn btn-warning">
+                    <i class="fas fa-user-clock me-2"></i> Absen
+                </a>
+            </div>
         </div>
 
         @if (!$penempatan)
@@ -41,13 +46,11 @@
                         </div>
                         <div class="col-md-3">
                             <small class="text-muted">Tanggal Mulai</small>
-                            <p class="fw-semibold">{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d/m/Y') }}
-                            </p>
+                            <p class="fw-semibold">{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->format('d/m/Y') }}</p>
                         </div>
                         <div class="col-md-3">
                             <small class="text-muted">Tanggal Selesai</small>
-                            <p class="fw-semibold">
-                                {{ \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d/m/Y') }}</p>
+                            <p class="fw-semibold">{{ \Carbon\Carbon::parse($penempatan->tanggal_selesai)->format('d/m/Y') }}</p>
                         </div>
                         <div class="col-md-2">
                             <small class="text-muted">Status</small>
@@ -71,7 +74,8 @@
                             <select name="status" class="form-select">
                                 <option value="">Semua Status</option>
                                 <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                                <option value="submitted" {{ request('status') == 'submitted' ? 'selected' : '' }}>Submitted
+                                <option value="submitted" {{ request('status') == 'submitted' ? 'selected' : '' }}>
+                                    Submitted
                                 </option>
                             </select>
                         </div>
@@ -96,13 +100,11 @@
                         <div class="d-flex flex-wrap justify-content-between align-items-center">
                             <div>
                                 <div class="d-flex align-items-center gap-3">
-                                    <!-- TANGGAL & HARI KE-XX -->
                                     <h5 class="mb-0">
                                         <i class="fas fa-calendar-alt me-2 text-primary"></i>
                                         {{ \Carbon\Carbon::parse($jurnal->tanggal)->format('d F Y') }}
                                         <span class="text-muted fs-6 ms-2 fw-normal">
-                                            (Hari
-                                            ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }})
+                                            (Hari ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }})
                                         </span>
                                     </h5>
                                     @if ($jurnal->status == 'submitted')
@@ -116,7 +118,6 @@
                                     @endif
                                 </div>
 
-                                <!-- TULISAN LIHAT DETAIL (Menggantikan Ikon Mata) -->
                                 <div class="mt-2">
                                     <a href="{{ route('siswa.jurnal.show', $jurnal) }}"
                                         class="text-decoration-none fw-semibold text-primary">
@@ -124,18 +125,15 @@
                                     </a>
                                 </div>
 
-                                <!-- Komentar tetap ditampilkan -->
                                 @if ($jurnal->komentarJurnal->count() > 0)
                                     <div class="mt-2">
                                         <small class="text-info">
-                                            <i class="fas fa-comment me-1"></i> {{ $jurnal->komentarJurnal->count() }}
-                                            komentar
+                                            <i class="fas fa-comment me-1"></i> {{ $jurnal->komentarJurnal->count() }} komentar
                                         </small>
                                     </div>
                                 @endif
                             </div>
 
-                            <!-- Bagian Tombol Aksi Kanan (Ikon Mata sudah dihilangkan) -->
                             <div class="d-flex gap-2 mt-2 mt-sm-0">
                                 @if ($jurnal->status == 'draft')
                                     <a href="{{ route('siswa.jurnal.edit', $jurnal) }}" class="btn btn-warning btn-sm">
@@ -174,6 +172,70 @@
                     </div>
                 </div>
             @endforelse
+
+            <!-- ===== DAFTAR ABSENSI ===== -->
+            @if (isset($absens) && $absens->count() > 0)
+                <div class="d-flex align-items-center justify-content-between mt-5 mb-3">
+                    <div>
+                        <h4 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-user-clock me-2 text-warning"></i> Riwayat Absensi
+                        </h4>
+                        <p class="text-muted mb-0">Sakit / Izin yang sudah dicatat</p>
+                    </div>
+                    <a href="{{ route('siswa.absensi.index') }}" class="btn btn-outline-warning btn-sm">
+                        Lihat Semua Absensi
+                    </a>
+                </div>
+
+                @foreach ($absens as $absen)
+                    <div class="card mb-3 border-warning">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-calendar-alt me-2 text-warning"></i>
+                                        {{ \Carbon\Carbon::parse($absen->tanggal)->format('d F Y') }}
+                                        @if ($absen->status == 'sakit')
+                                            <span class="badge bg-danger ms-2">
+                                                <i class="fas fa-procedures me-1"></i> Sakit
+                                            </span>
+                                        @else
+                                            <span class="badge bg-info text-dark ms-2">
+                                                <i class="fas fa-clock me-1"></i> Izin
+                                            </span>
+                                        @endif
+                                    </h5>
+                                    <p class="text-muted mb-0 mt-2">{{ $absen->keterangan }}</p>
+
+                                    @if ($absen->dokumentasi)
+                                        <div class="mt-2">
+                                            <a href="{{ $absen->dokumentasi }}" target="_blank" rel="noopener"
+                                                class="text-decoration-none fw-semibold text-primary">
+                                                <i class="fab fa-google-drive me-1"></i> Lihat Dokumentasi
+                                            </a>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <div class="d-flex gap-2 mt-2 mt-sm-0">
+                                    <a href="{{ route('siswa.absensi.edit', $absen) }}" class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="{{ route('siswa.absensi.destroy', $absen) }}" method="POST"
+                                        class="d-inline" onsubmit="return confirm('Hapus absensi ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endif
+            <!-- ===== END DAFTAR ABSENSI ===== -->
 
             <div class="mt-3">
                 {{ $jurnals->withQueryString()->links() }}

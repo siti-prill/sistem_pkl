@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginSiswaController;
 use App\Http\Controllers\LoginIndustriController;
 use App\Http\Controllers\TataCaraController;
+use App\Http\Controllers\Siswa\AbsensiController;
 
 // Landing Page (Publik)
 Route::get('/', [LandingPageController::class, 'index'])->name('landing');
@@ -124,6 +125,14 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('jurnal', JurnalController::class);
         Route::post('/jurnal/{jurnal}/submit', [JurnalController::class, 'submit'])->name('jurnal.submit');
         Route::get('/jurnal/{jurnal}/dokumentasi', [JurnalController::class, 'dokumentasi'])->name('jurnal.dokumentasi');
+        Route::prefix('absensi')->name('absensi.')->group(function () {
+            Route::get('/', [AbsensiController::class, 'index'])->name('index');
+            Route::get('/create', [AbsensiController::class, 'create'])->name('create');
+            Route::post('/', [AbsensiController::class, 'store'])->name('store');
+            Route::get('/{absen}/edit', [AbsensiController::class, 'edit'])->name('edit');
+            Route::put('/{absen}', [AbsensiController::class, 'update'])->name('update');
+            Route::delete('/{absen}', [AbsensiController::class, 'destroy'])->name('destroy');
+        });
     });
 
     // ==================== GURU ROUTES ====================

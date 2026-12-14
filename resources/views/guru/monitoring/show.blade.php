@@ -119,9 +119,132 @@
             </div>
         @endforelse
 
+        <!-- ===== ABSENSI SISWA ===== -->
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white mt-8 mb-4">
+            <i class="fas fa-user-clock mr-2 text-yellow-500"></i> Absensi Siswa
+        </h3>
+
+        @forelse($absens as $absen)
+            <div
+                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 mb-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border border-yellow-100 dark:border-yellow-800">
+                <div class="flex flex-wrap items-center gap-4">
+                    <h4 class="font-bold text-lg text-gray-800 dark:text-white">
+                        {{ \Carbon\Carbon::parse($absen->tanggal)->format('d F Y') }}
+                    </h4>
+                    @if ($absen->status == 'sakit')
+                        <span
+                            class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300">
+                            <i class="fas fa-procedures mr-1"></i> Sakit
+                        </span>
+                    @else
+                        <span
+                            class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
+                            <i class="fas fa-clock mr-1"></i> Izin
+                        </span>
+                    @endif
+                </div>
+                <button type="button" class="btn-warning btn-sm" onclick="showDetailAbsen({{ $absen->id }})">
+                    <i class="fas fa-eye mr-1"></i> Lihat Detail
+                </button>
+            </div>
+        @empty
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-12 text-center">
+                <i class="fas fa-user-clock text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300">Belum Ada Absensi</h3>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Siswa belum mencatat sakit atau izin</p>
+            </div>
+        @endforelse
+
         <div class="mt-4">
             {{ $jurnals->withQueryString()->links() }}
         </div>
+    </div>
+
+    {{-- MODAL CONTAINER ABSENSI (baru) --}}
+    <div id="absen-modal-container">
+        @foreach ($absens as $absen)
+            <div id="absen-modal-{{ $absen->id }}" class="jm-overlay"
+                onclick="if(event.target===this)closeAbsenModal({{ $absen->id }})">
+                <div class="jm-panel">
+                    <div class="jm-header">
+                        <div class="jm-header-left">
+                            <div class="jm-header-icon"><i class="fas fa-user-clock"></i></div>
+                            <div>
+                                <h3 class="jm-header-title">Detail Absensi</h3>
+                                <p class="jm-header-subtitle">
+                                    <i class="far fa-calendar-alt"></i>
+                                    {{ \Carbon\Carbon::parse($absen->tanggal)->translatedFormat('l, d F Y') }}
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" class="jm-close-btn" onclick="closeAbsenModal({{ $absen->id }})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="jm-body">
+                        <div class="jm-info-grid">
+                            <div class="jm-info-card jm-info-indigo">
+                                <div class="jm-info-label"><i class="fas fa-calendar-alt"></i> Tanggal</div>
+                                <div class="jm-info-value">
+                                    {{ \Carbon\Carbon::parse($absen->tanggal)->translatedFormat('d F Y') }}
+                                </div>
+                            </div>
+                            <div class="jm-info-card {{ $absen->status == 'sakit' ? 'jm-info-green' : 'jm-info-indigo' }}">
+                                <div class="jm-info-label"><i class="fas fa-info-circle"></i> Status</div>
+                                <div class="jm-info-value">
+                                    @if ($absen->status == 'sakit')
+                                        <i class="fas fa-procedures text-red-500"></i> Sakit
+                                    @else
+                                        <i class="fas fa-clock text-blue-500"></i> Izin
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="jm-block">
+                            <div class="jm-section-title">
+                                <div class="jm-section-icon jm-icon-indigo"><i class="fas fa-file-alt"></i></div>
+                                <div>
+                                    <h4>Keterangan</h4>
+                                    <p>Alasan sakit / izin</p>
+                                </div>
+                            </div>
+                            <div class="jm-content-box jm-content-aktivitas">{{ $absen->keterangan }}</div>
+                        </div>
+
+                        {{-- DOKUMENTASI (BARU) --}}
+                        @if ($absen->dokumentasi)
+                            <div class="jm-block">
+                                <div class="jm-section-title">
+                                    <div class="jm-section-icon jm-icon-purple"><i class="fas fa-images"></i></div>
+                                    <div>
+                                        <h4>Dokumentasi</h4>
+                                        <p>Bukti sakit / izin</p>
+                                    </div>
+                                </div>
+                                <a href="{{ $absen->dokumentasi }}" target="_blank" rel="noopener" class="jm-doc-link">
+                                    <div class="jm-doc-left">
+                                        <div class="jm-doc-icon"><i class="fas fa-link"></i></div>
+                                        <div>
+                                            <p class="jm-doc-title">Lihat Dokumentasi Foto</p>
+                                            <p class="jm-doc-sub">Buka link Google Drive</p>
+                                        </div>
+                                    </div>
+                                    <div class="jm-doc-arrow">
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="mt-4">
+        {{ $jurnals->withQueryString()->links() }}
+    </div>
     </div>
 
     {{-- ============================================= --}}
@@ -1097,6 +1220,31 @@
                 document.querySelectorAll('.jm-overlay.jm-show').forEach(modal => {
                     const id = modal.id.replace('jm-modal-', '');
                     closeJurnalModal(id);
+                });
+            }
+        });
+
+        function showDetailAbsen(id) {
+            const modal = document.getElementById('absen-modal-' + id);
+            if (modal) {
+                modal.classList.add('jm-show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAbsenModal(id) {
+            const modal = document.getElementById('absen-modal-' + id);
+            if (modal) {
+                modal.classList.remove('jm-show');
+                document.body.style.overflow = '';
+            }
+        }
+        // Tutup semua modal (jurnal + absen) jika tekan ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.jm-overlay.jm-show').forEach(modal => {
+                    modal.classList.remove('jm-show');
+                    document.body.style.overflow = '';
                 });
             }
         });

@@ -14,7 +14,12 @@ class MonitoringController extends Controller
     {
         $guru = auth()->user()->guru;
 
-        $query = PenempatanPkl::with(['siswa', 'industri'])
+        $query = PenempatanPkl::with([
+            'siswa',
+            'industri',
+            'jurnals' => fn($q) => $q->where('status', 'submitted')->orderByDesc('tanggal'),
+            'absens'  => fn($q) => $q->orderByDesc('tanggal'),
+        ])
             ->where('guru_id', $guru->id)
             ->where('status', 'aktif');
 
@@ -70,7 +75,11 @@ class MonitoringController extends Controller
             ->orderBy('tanggal', 'desc')
             ->paginate(10);
 
-        return view('guru.monitoring.show', compact('penempatan', 'jurnals'));
+        $absens = \App\Models\Absen::where('penempatan_id', $penempatan->id)
+            ->orderBy('tanggal', 'desc')
+            ->get();
+
+        return view('guru.monitoring.show', compact('penempatan', 'jurnals', 'absens'));
     }
 
     public function storeKomentar(Request $request, $jurnal_id)
