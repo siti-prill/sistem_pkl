@@ -61,8 +61,11 @@ Route::middleware(['auth'])->group(function () {
     // ==================== ADMIN ROUTES ====================
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::delete('guru/bulk-destroy', [GuruController::class, 'bulkDestroy'])->name('guru.bulk-destroy');
         Route::resource('guru', GuruController::class);
+        Route::delete('siswa/bulk-destroy', [SiswaController::class, 'bulkDestroy'])->name('siswa.bulk-destroy');
         Route::resource('siswa', SiswaController::class);
+        Route::delete('industri/bulk-destroy', [IndustriController::class, 'bulkDestroy'])->name('industri.bulk-destroy');
         Route::resource('industri', IndustriController::class);
         Route::resource('penempatan', PenempatanController::class)->except(['index', 'create']);
 

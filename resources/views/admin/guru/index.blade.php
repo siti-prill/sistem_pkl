@@ -52,11 +52,28 @@
         </div>
 
         <!-- Table -->
+        <form id="bulk-delete-form" action="{{ route('admin.guru.bulk-destroy') }}" method="POST"
+            onsubmit="return confirm('Hapus data guru yang dipilih? Data yang punya penempatan PKL akan dilewati.');">
+            @csrf
+            @method('DELETE')
+        </form>
+
         <div class="table-container">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                    Pilih data lalu klik <span class="font-semibold">Hapus Terpilih</span> untuk menghapus sekaligus.
+                </div>
+                <button type="submit" form="bulk-delete-form" class="btn-danger">
+                    <i class="fas fa-trash mr-2"></i> Hapus Terpilih
+                </button>
+            </div>
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                     <thead class="bg-gray-50 dark:bg-gray-700">
                         <tr>
+                            <th class="table-header text-center" style="width: 44px;">
+                                <input type="checkbox" id="select-all-guru" class="rounded border-gray-300">
+                            </th>
                             <th class="table-header">No</th>
                             <th class="table-header">NIP</th>
                             <th class="table-header">Nama Guru</th>
@@ -68,6 +85,10 @@
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         @forelse($gurus as $index => $guru)
                             <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                                <td class="table-cell text-center">
+                                    <input type="checkbox" name="ids[]" value="{{ $guru->id }}" form="bulk-delete-form"
+                                        class="row-check-guru rounded border-gray-300">
+                                </td>
                                 <td class="table-cell">{{ $gurus->firstItem() + $index }}</td>
                                 <td class="table-cell font-medium">{{ $guru->nip }}</td>
                                 <td class="table-cell">{{ $guru->nama_guru }}</td>
@@ -94,7 +115,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-8 text-gray-500 dark:text-gray-400">
+                                <td colspan="7" class="text-center py-8 text-gray-500 dark:text-gray-400">
                                     <i class="fas fa-inbox text-4xl mb-2 block"></i>
                                     Tidak ada data guru
                                 </td>
@@ -108,4 +129,19 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const selectAll = document.getElementById('select-all-guru');
+            const checks = () => Array.from(document.querySelectorAll('.row-check-guru'));
+            if (!selectAll) return;
+            selectAll.addEventListener('change', function () {
+                checks().forEach(cb => cb.checked = selectAll.checked);
+            });
+            checks().forEach(cb => cb.addEventListener('change', function () {
+                const items = checks();
+                selectAll.checked = items.length > 0 && items.every(i => i.checked);
+            }));
+        });
+    </script>
 @endsection

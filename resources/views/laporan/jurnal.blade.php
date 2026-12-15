@@ -27,7 +27,7 @@
                     <label class="form-label">Tanggal Selesai</label>
                     <input type="date" name="tanggal_selesai" value="{{ is_array(request('tanggal_selesai')) ? '' : request('tanggal_selesai') }}" class="form-control">
                 </div>
-                @if(auth()->user()->role == 'admin' || auth()->user()->role == 'guru')
+                @if(in_array(auth()->user()->role, ['admin', 'guru', 'industri']))
                     <div class="col-12 col-md-6 col-lg-3">
                         <label class="form-label">Siswa</label>
                         <select name="siswa_id" class="form-select">

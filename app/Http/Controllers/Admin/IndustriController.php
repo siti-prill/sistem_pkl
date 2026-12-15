@@ -159,4 +159,33 @@ class IndustriController extends Controller
         return redirect()->route('admin.industri.index')
             ->with('success', 'Data industri berhasil dihapus.');
     }
+
+    public function bulkDestroy(Request $request)
+    {
+        $ids = array_values(array_filter((array) $request->input('ids', [])));
+        if (empty($ids)) {
+            return back()->with('error', 'Pilih minimal satu data industri untuk dihapus.');
+        }
+
+        $deleted = 0;
+        $skipped = 0;
+        $industris = Industri::with('user')->whereIn('id', $ids)->get();
+        foreach ($industris as $industri) {
+            if ($industri->penempatan()->exists()) {
+                $skipped++;
+                continue;
+            }
+            if ($industri->user) {
+                $industri->user->delete();
+            }
+            $industri->delete();
+            $deleted++;
+        }
+
+        $msg = "{$deleted} data industri berhasil dihapus.";
+        if ($skipped > 0) {
+            $msg .= " {$skipped} data dilewati karena masih memiliki penempatan PKL.";
+        }
+        return redirect()->route('admin.industri.index')->with($skipped > 0 && $deleted === 0 ? 'error' : 'success', $msg);
+    }
 }

@@ -16,7 +16,7 @@ class JurnalController extends Controller
         $siswa = auth()->user()->siswa;
 
         if (!$siswa) {
-            return redirect()->route('home')->with('error', 'Data siswa tidak ditemukan.');
+            return redirect()->route('dashboard')->with('error', 'Data siswa tidak ditemukan.');
         }
 
         $penempatan = PenempatanPkl::where('siswa_id', $siswa->id)
@@ -24,11 +24,12 @@ class JurnalController extends Controller
             ->first();
 
         if (!$penempatan) {
+            session()->flash('error', 'Anda belum memiliki penempatan PKL aktif.');
             return view('siswa.jurnal.index', [
                 'jurnals'    => collect([]),
                 'absens'     => collect([]),
                 'penempatan' => null,
-            ])->with('error', 'Anda belum memiliki penempatan PKL aktif.');
+            ]);
         }
 
         $query = JurnalHarian::with('komentarJurnal.guru')
@@ -60,7 +61,7 @@ class JurnalController extends Controller
         $siswa = auth()->user()->siswa;
 
         if (!$siswa) {
-            return redirect()->route('home')->with('error', 'Data siswa tidak ditemukan.');
+            return redirect()->route('dashboard')->with('error', 'Data siswa tidak ditemukan.');
         }
 
         $penempatan = PenempatanPkl::where('siswa_id', $siswa->id)

@@ -71,7 +71,7 @@
                         <div class="col-12 mb-3">
                             <label class="form-label">Dokumentasi (Foto)</label>
                             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                <a href="https://drive.google.com/drive/folders/1oWZTchR0t5_frbcFs3Yto5aUm8LXOtVM?usp=drive_link"
+                                <a href="https://drive.google.com/drive/folders/1NNcfDI_HAIdtC5u6ygsvdjpO1U1_GTLA"
                                     target="_blank" rel="noopener" class="btn btn-outline-primary">
                                     <i class="fas fa-cloud-upload-alt me-2"></i> Upload Foto ke Google Drive
                                 </a>

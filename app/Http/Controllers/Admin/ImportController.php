@@ -21,7 +21,16 @@ class ImportController extends Controller
     public function template(string $type)
     {
         abort_unless(isset($this->templates[$type]), 404);
-        return Excel::download(new TemplateExport($this->templates[$type]), "template_{$type}.xlsx");
+
+        ini_set('memory_limit', '256M');
+        set_time_limit(60);
+        // Gunakan SimpleXlsx (ringan) agar tidak kena memory limit PhpSpreadsheet.
+        $headings = $this->templates[$type];
+        return \App\Support\SimpleXlsx::download("template_{$type}.xlsx", [
+            'widths' => array_fill(0, count($headings), 22),
+            'rows' => [$headings],
+            'styles' => [1 => array_fill(0, count($headings), 3)],
+        ]);
     }
 
     public function importGuru(Request $request)
@@ -44,6 +53,10 @@ class ImportController extends Controller
         $request->validate([
             'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
         ]);
+
+        // PhpSpreadsheet boros memori & lambat untuk file Excel besar/berformat.
+        ini_set('memory_limit', '512M');
+        set_time_limit(300);
 
         Excel::import($import, $request->file('file'));
 

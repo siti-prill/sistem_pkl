@@ -9,14 +9,21 @@ use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 
-class IndustriImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
+class IndustriImport implements ToCollection, WithHeadingRow, SkipsEmptyRows, WithChunkReading
 {
     public int $success = 0;
     public int $skipped = 0;
 
     public function collection(Collection $rows): void
     {
+        $emails = $rows->map(fn($r) => trim((string) ($r['email_login'] ?? '')))->filter()->unique()->values();
+        $kodes  = $rows->map(fn($r) => trim((string) ($r['kode_perusahaan'] ?? '')))->filter()->unique()->values();
+
+        $existingEmails = $emails->isEmpty() ? collect() : User::whereIn('email', $emails)->pluck('email')->flip();
+        $existingKodes  = $kodes->isEmpty() ? collect() : Industri::whereIn('kode_perusahaan', $kodes)->pluck('kode_perusahaan')->flip();
+
         foreach ($rows as $row) {
             $kode       = trim((string) ($row['kode_perusahaan'] ?? ''));
             $nama       = trim((string) ($row['nama_perusahaan'] ?? ''));
@@ -27,7 +34,7 @@ class IndustriImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
                 continue;
             }
 
-            if (User::where('email', $emailLogin)->exists() || Industri::where('kode_perusahaan', $kode)->exists()) {
+            if (isset($existingEmails[$emailLogin]) || isset($existingKodes[$kode])) {
                 $this->skipped++;
                 continue;
             }
@@ -63,7 +70,14 @@ class IndustriImport implements ToCollection, WithHeadingRow, SkipsEmptyRows
                 'status'            => $row['status'] ?? 'aktif',
             ]);
 
+            $existingEmails[$emailLogin] = true;
+            $existingKodes[$kode] = true;
             $this->success++;
         }
+    }
+
+    public function chunkSize(): int
+    {
+        return 200;
     }
 }

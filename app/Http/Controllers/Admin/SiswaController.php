@@ -144,4 +144,34 @@ class SiswaController extends Controller
         return redirect()->route('admin.siswa.index')
             ->with('success', 'Data siswa berhasil dihapus.');
     }
+
+    public function bulkDestroy(Request $request)
+    {
+        $ids = array_values(array_filter((array) $request->input('ids', [])));
+        if (empty($ids)) {
+            return back()->with('error', 'Pilih minimal satu data siswa untuk dihapus.');
+        }
+
+        $deleted = 0;
+        $skipped = 0;
+        $siswas = Siswa::with('user')->whereIn('id', $ids)->get();
+        foreach ($siswas as $siswa) {
+            if ($siswa->penempatan()->exists()) {
+                $skipped++;
+                continue;
+            }
+            if ($siswa->user) {
+                $siswa->user->delete();
+            } else {
+                $siswa->delete();
+            }
+            $deleted++;
+        }
+
+        $msg = "{$deleted} data siswa berhasil dihapus.";
+        if ($skipped > 0) {
+            $msg .= " {$skipped} data dilewati karena masih memiliki penempatan PKL.";
+        }
+        return redirect()->route('admin.siswa.index')->with($skipped > 0 && $deleted === 0 ? 'error' : 'success', $msg);
+    }
 }

@@ -162,6 +162,8 @@ class LaporanController extends Controller
                 return redirect()->back()->with('error', 'Data guru tidak ditemukan.');
             }
             $query->where('guru_id', $user->guru->id);
+        } elseif ($user->role == 'admin') {
+            // Admin dapat melihat semua data laporan PKL.
         } else {
             abort(403);
         }
@@ -206,6 +208,8 @@ class LaporanController extends Controller
             if (!$user->guru || $penempatan->guru_id != $user->guru->id) {
                 abort(403);
             }
+        } elseif ($user->role == 'admin') {
+            // Admin dapat mengakses semua laporan.
         } else {
             abort(403);
         }
@@ -357,6 +361,8 @@ class LaporanController extends Controller
             if (!$user->guru || $penempatan->guru_id != $user->guru->id) {
                 abort(403);
             }
+        } elseif ($user->role == 'admin') {
+            // Admin dapat mengakses semua laporan.
         } else {
             abort(403);
         }
@@ -577,9 +583,12 @@ class LaporanController extends Controller
         $kejuruanRoot = $templates->where('kategori', 'kejuruan')->whereNull('parent_id')->sortBy('urutan');
         $sikapItems = $templates->where('kategori', 'sikap')->sortBy('urutan');
 
-        $nilais = MonitoringNilai::where('penempatan_id', $penempatan->id)
-            ->get()
-            ->keyBy('aspek_penilaian');
+        $nilaisRaw = MonitoringNilai::where('penempatan_id', $penempatan->id)->get();
+        $nilais = $nilaisRaw->groupBy('aspek_penilaian')->map(function ($items) {
+            $item = clone $items->first();
+            $item->nilai = round($items->avg('nilai'), 1);
+            return $item;
+        });
 
         return view('laporan.nilai_cetak', compact('penempatan', 'nilais', 'kejuruanRoot', 'sikapItems'));
     }

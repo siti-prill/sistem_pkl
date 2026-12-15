@@ -66,6 +66,22 @@
             </form>
         </div>
 
+        <form id="bulk-delete-form" action="{{ route('admin.industri.bulk-destroy') }}" method="POST"
+            onsubmit="return confirm('Hapus data industri yang dipilih? Data yang punya penempatan PKL akan dilewati.');">
+            @csrf
+            @method('DELETE')
+        </form>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                <input type="checkbox" id="select-all-industri" class="rounded border-gray-300">
+                <span>Pilih semua</span>
+            </label>
+            <button type="submit" form="bulk-delete-form" class="btn-danger">
+                <i class="fas fa-trash mr-2"></i> Hapus Terpilih
+            </button>
+        </div>
+
         @forelse($grupIndustri as $grupJurusan => $grup)
             <div class="mb-6">
                 <div
@@ -83,6 +99,9 @@
                         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                             <thead class="bg-gray-50 dark:bg-gray-700">
                                 <tr>
+                                    <th class="table-header text-center" style="width: 44px;">
+                                        <input type="checkbox" class="select-group-industri rounded border-gray-300" data-group="{{ Str::slug($grupJurusan) }}">
+                                    </th>
                                     <th class="table-header">No</th>
                                     <th class="table-header">Kode</th>
                                     <th class="table-header">Nama Perusahaan</th>
@@ -96,6 +115,10 @@
                             <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                                 @foreach ($grup as $index => $industri)
                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                                        <td class="table-cell text-center">
+                                            <input type="checkbox" name="ids[]" value="{{ $industri->id }}" form="bulk-delete-form"
+                                                class="row-check-industri group-{{ Str::slug($grupJurusan) }} rounded border-gray-300">
+                                        </td>
                                         <td class="table-cell">{{ $index + 1 }}</td>
                                         <td class="table-cell font-medium">{{ $industri->kode_perusahaan }}</td>
                                         <td class="table-cell">{{ $industri->nama_perusahaan }}</td>
@@ -156,4 +179,34 @@
             </div>
         @endforelse
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const selectAll = document.getElementById('select-all-industri');
+            const checks = () => Array.from(document.querySelectorAll('.row-check-industri'));
+            if (selectAll) {
+                selectAll.addEventListener('change', function () {
+                    checks().forEach(cb => cb.checked = selectAll.checked);
+                    document.querySelectorAll('.select-group-industri').forEach(g => g.checked = selectAll.checked);
+                });
+            }
+            document.querySelectorAll('.select-group-industri').forEach(groupCb => {
+                groupCb.addEventListener('change', function () {
+                    const group = groupCb.dataset.group;
+                    document.querySelectorAll('.group-' + group).forEach(cb => cb.checked = groupCb.checked);
+                    syncAll();
+                });
+            });
+            function syncAll() {
+                const items = checks();
+                if (selectAll) selectAll.checked = items.length > 0 && items.every(i => i.checked);
+                document.querySelectorAll('.select-group-industri').forEach(groupCb => {
+                    const group = groupCb.dataset.group;
+                    const items = Array.from(document.querySelectorAll('.group-' + group));
+                    groupCb.checked = items.length > 0 && items.every(i => i.checked);
+                });
+            }
+            checks().forEach(cb => cb.addEventListener('change', syncAll));
+        });
+    </script>
 @endsection

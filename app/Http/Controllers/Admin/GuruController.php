@@ -113,4 +113,34 @@ class GuruController extends Controller
         return redirect()->route('admin.guru.index')
             ->with('success', 'Data guru berhasil dihapus.');
     }
+
+    public function bulkDestroy(Request $request)
+    {
+        $ids = array_values(array_filter((array) $request->input('ids', [])));
+        if (empty($ids)) {
+            return back()->with('error', 'Pilih minimal satu data guru untuk dihapus.');
+        }
+
+        $deleted = 0;
+        $skipped = 0;
+        $gurus = Guru::with('user')->whereIn('id', $ids)->get();
+        foreach ($gurus as $guru) {
+            if ($guru->penempatan()->exists()) {
+                $skipped++;
+                continue;
+            }
+            if ($guru->user) {
+                $guru->user->delete();
+            } else {
+                $guru->delete();
+            }
+            $deleted++;
+        }
+
+        $msg = "{$deleted} data guru berhasil dihapus.";
+        if ($skipped > 0) {
+            $msg .= " {$skipped} data dilewati karena masih memiliki penempatan PKL.";
+        }
+        return redirect()->route('admin.guru.index')->with($skipped > 0 && $deleted === 0 ? 'error' : 'success', $msg);
+    }
 }

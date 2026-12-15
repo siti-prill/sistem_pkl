@@ -1,142 +1,122 @@
 @extends('layouts.app')
 
 @section('title', 'Monitoring PKL')
+@section('page-title', 'Monitoring PKL')
+@section('page-subtitle', 'Pantau aktivitas siswa bimbingan')
 
 @section('content')
-    <div class="animate-fadeIn">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
-            <div>
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
-                    <i class="fas fa-eye mr-2 text-indigo-500"></i> Monitoring PKL
-                </h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Pantau aktivitas siswa bimbingan</p>
-            </div>
-        </div>
+<div class="animate-fadeIn">
+    <div class="mb-4">
+        <h4 class="fw-bold mb-1"><i class="fas fa-eye text-primary me-2"></i>Monitoring PKL</h4>
+        <p class="text-muted mb-0">Pantau aktivitas siswa bimbingan</p>
+    </div>
 
-        <!-- Stats -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-            <div class="stat-card">
-                <div class="flex justify-between items-start">
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body d-flex justify-content-between align-items-start">
                     <div>
-                        <p class="stat-label">Total Siswa Bimbingan</p>
-                        <p class="stat-number">{{ $totalSiswa }}</p>
+                        <div class="text-muted small">Total Siswa Bimbingan</div>
+                        <div class="fs-3 fw-bold">{{ $totalSiswa }}</div>
                     </div>
-                    <div class="stat-icon bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300">
-                        <i class="fas fa-users"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="stat-card">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="stat-label">Jurnal Hari Ini</p>
-                        <p class="stat-number">{{ $totalJurnalHariIni }}</p>
-                    </div>
-                    <div class="stat-icon bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300">
-                        <i class="fas fa-book"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="stat-card">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="stat-label">Belum Jurnal</p>
-                        <p class="stat-number text-red-600 dark:text-red-400">{{ $siswaBelumJurnal->count() }}</p>
-                    </div>
-                    <div class="stat-icon bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300">
-                        <i class="fas fa-exclamation-triangle"></i>
-                    </div>
+                    <div class="text-primary fs-4"><i class="fas fa-users"></i></div>
                 </div>
             </div>
         </div>
-
-        <!-- Siswa Belum Jurnal -->
-        @if ($siswaBelumJurnal->count() > 0)
-            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-6">
-                <h4 class="font-semibold text-red-700 dark:text-red-400 mb-2">
-                    <i class="fas fa-bell mr-2"></i> Siswa Belum Mengisi Jurnal Hari Ini
-                </h4>
-                <div class="flex flex-wrap gap-2">
-                    @foreach ($siswaBelumJurnal as $item)
-                        <span
-                            class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-full text-sm">
-                            {{ $item->siswa->nama_siswa }}
-                        </span>
-                    @endforeach
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small">Jurnal Hari Ini</div>
+                        <div class="fs-3 fw-bold">{{ $totalJurnalHariIni }}</div>
+                    </div>
+                    <div class="text-success fs-4"><i class="fas fa-book"></i></div>
                 </div>
             </div>
-        @endif
-
-        <!-- Search -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 mb-6">
-            <form method="GET" action="{{ route('guru.monitoring.index') }}" class="flex flex-col sm:flex-row gap-6">
-                <div class="flex-1">
-                    <div class="relative">
-                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                        <input type="text" name="search"
-                            value="{{ is_array(request('search')) ? '' : request('search') }}"
-                            placeholder="Cari nama siswa..." class="form-input pl-10">
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small">Belum Jurnal Hari Ini</div>
+                        <div class="fs-3 fw-bold text-danger">{{ $siswaBelumJurnal->count() }}</div>
                     </div>
+                    <div class="text-danger fs-4"><i class="fas fa-exclamation-triangle"></i></div>
                 </div>
-                <button type="submit" class="btn-primary whitespace-nowrap">
-                    <i class="fas fa-search mr-2"></i> Cari
-                </button>
-                @if (request('search'))
-                    <a href="{{ route('guru.monitoring.index') }}" class="btn-danger whitespace-nowrap">
-                        <i class="fas fa-times mr-2"></i> Reset
-                    </a>
-                @endif
+            </div>
+        </div>
+    </div>
+
+    @if ($siswaBelumJurnal->count() > 0)
+        <div class="alert alert-danger">
+            <h6 class="fw-semibold mb-2"><i class="fas fa-bell me-2"></i>Siswa Belum Mengisi Jurnal Hari Ini</h6>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach ($siswaBelumJurnal as $item)
+                    <span class="badge bg-light text-danger border border-danger-subtle">{{ $item->siswa->nama_siswa ?? '-' }}</span>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" action="{{ route('guru.monitoring.index') }}" class="row g-2 align-items-end">
+                <div class="col-md-8">
+                    <label class="form-label">Cari Siswa</label>
+                    <input type="text" name="search" value="{{ is_array(request('search')) ? '' : request('search') }}"
+                        placeholder="Cari nama siswa..." class="form-control">
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-fill"><i class="fas fa-search me-2"></i>Cari</button>
+                    @if (request('search'))
+                        <a href="{{ route('guru.monitoring.index') }}" class="btn btn-outline-secondary"><i class="fas fa-times"></i></a>
+                    @endif
+                </div>
             </form>
         </div>
+    </div>
 
-        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">
-            <i class="fas fa-book-open mr-2 text-indigo-500"></i> Jurnal Harian Siswa
-        </h3>
-
-        <!-- Table Penempatan -->
-        <div class="table-container mb-8">
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead class="bg-gray-50 dark:bg-gray-700">
+    <div class="card mb-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-users me-2 text-primary"></i>Siswa Bimbingan</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
                         <tr>
-                            <th class="table-header">No</th>
-                            <th class="table-header">NIS</th>
-                            <th class="table-header">Nama Siswa</th>
-                            <th class="table-header">Industri</th>
-                            <th class="table-header">Status</th>
-                            <th class="table-header text-center">Aksi</th>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Industri</th>
+                            <th>Status</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody>
                         @forelse($penempatans as $index => $penempatan)
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                <td class="table-cell">{{ $penempatans->firstItem() + $index }}</td>
-                                <td class="table-cell">{{ $penempatan->siswa->nis }}</td>
-                                <td class="table-cell font-medium">{{ $penempatan->siswa->nama_siswa }}</td>
-                                <td class="table-cell">{{ $penempatan->industri->nama_perusahaan }}</td>
-                                <td class="table-cell">
+                            <tr>
+                                <td>{{ $penempatans->firstItem() + $index }}</td>
+                                <td>{{ $penempatan->siswa->nis ?? '-' }}</td>
+                                <td class="fw-semibold">{{ $penempatan->siswa->nama_siswa ?? '-' }}</td>
+                                <td>{{ $penempatan->industri->nama_perusahaan ?? '-' }}</td>
+                                <td>
                                     @if ($penempatan->status == 'aktif')
-                                        <span
-                                            class="px-2 py-1 text-xs rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300">
-                                            Aktif
-                                        </span>
+                                        <span class="badge bg-success">Aktif</span>
                                     @else
-                                        <span
-                                            class="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                                            {{ ucfirst($penempatan->status) }}
-                                        </span>
+                                        <span class="badge bg-secondary">{{ ucfirst($penempatan->status) }}</span>
                                     @endif
                                 </td>
-                                <td class="table-cell text-center">
-                                    <a href="{{ route('guru.monitoring.show', $penempatan->id) }}" class="btn-info btn-sm">
-                                        <i class="fas fa-eye"></i> Lihat
+                                <td class="text-center">
+                                    <a href="{{ route('guru.monitoring.show', $penempatan->id) }}" class="btn btn-info btn-sm">
+                                        <i class="fas fa-eye me-1"></i> Lihat
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-8 text-gray-500 dark:text-gray-400">
-                                    <i class="fas fa-inbox text-4xl mb-2 block"></i>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
                                     Tidak ada siswa bimbingan
                                 </td>
                             </tr>
@@ -144,130 +124,79 @@
                     </tbody>
                 </table>
             </div>
-            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-                {{ $penempatans->withQueryString()->links() }}
-            </div>
         </div>
+        @if($penempatans->hasPages())
+            <div class="card-footer">{{ $penempatans->withQueryString()->links() }}</div>
+        @endif
+    </div>
 
-        <!-- LIST JURNAL HARIAN -->
-        <div class="mt-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-book-open me-2 text-primary"></i>Jurnal Harian Terbaru (Submitted)</h5>
+        </div>
+        <div class="card-body">
+            @php $hasJurnal = false; @endphp
+            <div class="row g-3">
                 @foreach ($penempatans as $penempatan)
-                    <!-- Menggunakan optional chaining (?->) untuk mencegah error jika relasi null -->
-                    @forelse($penempatan->jurnals?->where('status', 'submitted')->take(5) ?? [] as $jurnal)
-                        <!-- Card Jurnal -->
-                        <div
-                            class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 flex justify-between items-center border border-gray-100 dark:border-gray-700">
-                            <div class="flex flex-col gap-1">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-bold text-gray-800 dark:text-white">
-                                        {{ \Carbon\Carbon::parse($jurnal->tanggal)->format('d F Y') }}
-                                    </span>
-                                    <span
-                                        class="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded">
-                                        Hari
-                                        ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }}
-                                    </span>
-                                </div>
-                                <span class="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
-                                    <i class="fas fa-user mr-1 text-xs"></i> {{ $penempatan->siswa->nama_siswa }}
-                                </span>
-                            </div>
-                            <button type="button" class="btn-primary btn-sm"
-                                onclick="showDetailJurnal({{ $jurnal->id }})">
-                                <i class="fas fa-eye mr-1"></i> Lihat Detail
-                            </button>
-                        </div>
-
-                        <!-- Modal Pop Up -->
-                        <div id="modal-jurnal-{{ $jurnal->id }}"
-                            class="fixed inset-0 bg-gray-950/60 backdrop-blur-sm hidden items-center justify-center z-[100] p-4 transition-all duration-300">
-                            <!-- Backdrop klik untuk close -->
-                            <div class="absolute inset-0" onclick="closeDetailJurnal({{ $jurnal->id }})"></div>
-
-                            <div
-                                class="relative bg-white dark:bg-gray-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col z-10">
-
-                                <!-- Header Modal -->
-                                <div
-                                    class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-4 flex items-center justify-between shrink-0">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                                            <i class="fas fa-book-open text-white"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="text-lg font-bold text-white">Detail Jurnal</h3>
-                                            <p class="text-sm text-indigo-100">{{ $penempatan->siswa->nama_siswa }}</p>
+                    @forelse($penempatan->jurnalHarian?->where('status', 'submitted')->take(5) ?? [] as $jurnal)
+                        @php $hasJurnal = true; @endphp
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <div>
+                                        <div class="fw-semibold">{{ \Carbon\Carbon::parse($jurnal->tanggal)->format('d F Y') }}</div>
+                                        <div class="small text-muted">
+                                            Hari ke-{{ \Carbon\Carbon::parse($penempatan->tanggal_mulai)->diffInDays(\Carbon\Carbon::parse($jurnal->tanggal)) + 1 }}
+                                            &middot; {{ $penempatan->siswa->nama_siswa ?? '-' }}
                                         </div>
                                     </div>
-                                    <button type="button" onclick="closeDetailJurnal({{ $jurnal->id }})"
-                                        class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
-                                        <i class="fas fa-times"></i>
+                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-jurnal-{{ $jurnal->id }}">
+                                        <i class="fas fa-eye me-1"></i> Detail
                                     </button>
                                 </div>
+                            </div>
+                        </div>
 
-                                <!-- Isi Modal -->
-                                <div class="p-6 overflow-y-auto space-y-5">
-                                    <!-- Aktivitas -->
-                                    <div>
-                                        <h4 class="font-bold text-gray-800 dark:text-white mb-2 flex items-center gap-2">
-                                            <i class="fas fa-tasks text-indigo-500"></i> Aktivitas
-                                        </h4>
-                                        <div
-                                            class="bg-gray-50 dark:bg-gray-700/60 border border-gray-100 dark:border-gray-700 rounded-xl p-4">
-                                            <p
-                                                class="text-sm leading-7 text-gray-700 dark:text-gray-200 whitespace-pre-wrap">
-                                                {{ $jurnal->aktivitas }}</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Dokumentasi -->
-                                    @if ($jurnal->dokumentasi)
-                                        @php $isUrl = \Illuminate\Support\Str::startsWith($jurnal->dokumentasi, ['http://', 'https://']); @endphp
+                        <div class="modal fade" id="modal-jurnal-{{ $jurnal->id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                                <div class="modal-content">
+                                    <div class="modal-header">
                                         <div>
-                                            <h4
-                                                class="font-bold text-gray-800 dark:text-white mb-2 flex items-center gap-2">
-                                                <i class="fas fa-images text-purple-500"></i> Dokumentasi
-                                            </h4>
-                                            <a href="{{ $isUrl ? $jurnal->dokumentasi : route('jurnal.dokumentasi', $jurnal) }}"
-                                                target="_blank" rel="noopener"
-                                                class="flex items-center justify-between p-3 rounded-xl border border-indigo-100 dark:border-gray-700 bg-indigo-50/50 hover:bg-indigo-100 transition">
-                                                <span class="font-semibold text-sm text-gray-800 dark:text-white">
-                                                    <i
-                                                        class="fas {{ $isUrl ? 'fa-link' : 'fa-image' }} text-indigo-500 mr-2"></i>
-                                                    Buka Dokumentasi
-                                                </span>
-                                                <i class="fas fa-external-link-alt text-indigo-500"></i>
-                                            </a>
+                                            <h5 class="modal-title">Detail Jurnal</h5>
+                                            <div class="small text-muted">{{ $penempatan->siswa->nama_siswa ?? '-' }} &middot; {{ \Carbon\Carbon::parse($jurnal->tanggal)->format('d F Y') }}</div>
                                         </div>
-                                    @endif
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <h6 class="fw-bold"><i class="fas fa-tasks text-primary me-2"></i>Aktivitas</h6>
+                                            <div class="bg-light rounded p-3" style="white-space: pre-wrap;">{{ $jurnal->aktivitas }}</div>
+                                        </div>
 
-                                    <!-- Komentar -->
-                                    <div>
-                                        <h4 class="font-bold text-gray-800 dark:text-white mb-2 flex items-center gap-2">
-                                            <i class="fas fa-comments text-teal-500"></i> Komentar
-                                            ({{ $jurnal->komentarJurnal->count() }})
-                                        </h4>
-
-                                        @if ($jurnal->komentarJurnal->count() > 0)
-                                            <div class="space-y-2 mb-3">
-                                                @foreach ($jurnal->komentarJurnal as $komentar)
-                                                    <div
-                                                        class="p-3 bg-gray-50 dark:bg-gray-700/60 rounded-xl border border-gray-100 dark:border-gray-700">
-                                                        <div class="flex justify-between items-start mb-1">
-                                                            <p class="font-semibold text-sm text-gray-800 dark:text-white">
-                                                                {{ $komentar->guru->nama_guru ?? 'Guru' }}</p>
-                                                            <span
-                                                                class="text-xs text-gray-400">{{ \Carbon\Carbon::parse($komentar->created_at)->format('d/m/Y H:i') }}</span>
-                                                        </div>
-                                                        <p class="text-sm text-gray-600 dark:text-gray-300">
-                                                            {{ $komentar->komentar }}</p>
-                                                    </div>
-                                                @endforeach
+                                        @if ($jurnal->dokumentasi)
+                                            @php $isUrl = \Illuminate\Support\Str::startsWith($jurnal->dokumentasi, ['http://', 'https://']); @endphp
+                                            <div class="mb-3">
+                                                <h6 class="fw-bold"><i class="fas fa-images text-primary me-2"></i>Dokumentasi</h6>
+                                                <a href="{{ $isUrl ? $jurnal->dokumentasi : route('jurnal.dokumentasi', $jurnal) }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas {{ $isUrl ? 'fa-link' : 'fa-image' }} me-1"></i> Buka Dokumentasi
+                                                </a>
                                             </div>
-                                        @else
-                                            <p class="text-sm text-gray-500 italic mb-3">Belum ada komentar.</p>
                                         @endif
+
+                                        <div>
+                                            <h6 class="fw-bold"><i class="fas fa-comments text-primary me-2"></i>Komentar ({{ $jurnal->komentarJurnal->count() }})</h6>
+                                            @forelse ($jurnal->komentarJurnal as $komentar)
+                                                <div class="border rounded p-3 mb-2">
+                                                    <div class="d-flex justify-content-between gap-2">
+                                                        <span class="fw-semibold">{{ $komentar->guru->nama_guru ?? 'Guru' }}</span>
+                                                        <small class="text-muted">{{ \Carbon\Carbon::parse($komentar->created_at)->format('d/m/Y H:i') }}</small>
+                                                    </div>
+                                                    <div class="text-muted mt-1">{{ $komentar->komentar }}</div>
+                                                </div>
+                                            @empty
+                                                <p class="text-muted mb-0">Belum ada komentar.</p>
+                                            @endforelse
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -276,36 +205,13 @@
                     @endforelse
                 @endforeach
             </div>
+            @if (!$hasJurnal)
+                <div class="text-center py-4 text-muted">
+                    <i class="fas fa-book-open fa-2x mb-2 d-block"></i>
+                    Belum ada jurnal submitted.
+                </div>
+            @endif
         </div>
     </div>
-
-    <!-- Script Modal -->
-    <script>
-        function showDetailJurnal(id) {
-            const modal = document.getElementById('modal-jurnal-' + id);
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-
-        function closeDetailJurnal(id) {
-            const modal = document.getElementById('modal-jurnal-' + id);
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
-            }
-        }
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                document.querySelectorAll('[id^="modal-jurnal-"]').forEach(modal => {
-                    if (!modal.classList.contains('hidden')) {
-                        closeDetailJurnal(modal.id.replace('modal-jurnal-', ''));
-                    }
-                });
-            }
-        });
-    </script>
+</div>
 @endsection

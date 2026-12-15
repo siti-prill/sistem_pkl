@@ -17,7 +17,7 @@ class MonitoringController extends Controller
         $query = PenempatanPkl::with([
             'siswa',
             'industri',
-            'jurnals' => fn($q) => $q->where('status', 'submitted')->orderByDesc('tanggal'),
+            'jurnalHarian' => fn($q) => $q->where('status', 'submitted')->orderByDesc('tanggal'),
             'absens'  => fn($q) => $q->orderByDesc('tanggal'),
         ])
             ->where('guru_id', $guru->id)

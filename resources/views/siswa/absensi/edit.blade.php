@@ -60,7 +60,7 @@
                             Dokumentasi (Foto)
                         </label>
                         <div class="mb-2">
-                            <a href="https://drive.google.com/drive/folders/1oWZTchR0t5_frbcFs3Yto5aUm8LXOtVM?usp=drive_link"
+                            <a href="https://drive.google.com/drive/folders/1NNcfDI_HAIdtC5u6ygsvdjpO1U1_GTLA"
                                target="_blank" rel="noopener"
                                class="inline-flex items-center px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm">
                                 <i class="fas fa-cloud-upload-alt mr-2"></i> Upload Foto ke Google Drive
